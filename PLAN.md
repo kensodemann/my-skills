@@ -26,7 +26,7 @@ No GitHub issue. These are planned changes to [README.md](README.md).
 | 1     | [STEP-001] | complete | `README.md`  |
 | 2     | [STEP-002] | complete | `README.md`  |
 | 3     | [STEP-003] | complete | `README.md`  |
-| 4     | [STEP-004] |        | `README.md`  |
+| 4     | [STEP-004] | complete | `README.md`  |
 | 5     | [STEP-005] |        | `README.md`  |
 
 **Commit gate**
@@ -105,7 +105,7 @@ Leave the opening paragraph as the single outside-the-loop sentence from [STEP-0
 
 ## [STEP-004] Replace the Cursor section with Grok Build install steps
 
-**Status:**
+**Status:** complete
 
 **Acceptance criteria:** The `### Cursor` section is gone, including the Agent CLI, IDE, and local plugin development subsections. A `### Grok Build` section explains a desktop install and a CLI install. Both install `kensodemann/my-skills` directly from GitHub. The section contains no marketplace install.
 

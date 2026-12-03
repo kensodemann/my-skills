@@ -138,65 +138,23 @@ tests only
 
 Pick the path that matches your editor. **Plugin install** is the easiest way to get every skill and stay updatable. **Manual install** copies skill folders into discovery directories—you can mix, match, and install only the skills you want.
 
-### Cursor
+### Grok Build
 
-Cursor loads skills from **plugins** or from fixed **skill directories** on disk (see [Manual Installation](#manual)). This repository’s root `skills/` folder is **not** scanned automatically when you only clone and open the repo; install the plugin or copy skills into a discovery path below.
+Desktop, inside a Grok Build session:
 
-The same plugin and skill discovery applies in the **desktop app** and in the **terminal Agent CLI** (`agent`, also invokable as `cursor agent`). User-scoped plugin installs sync across both; project-scoped installs follow the workspace you have open.
+1. Open `/plugins`.
+2. Press `a` and enter `kensodemann/my-skills`, or `https://github.com/kensodemann/my-skills`.
+3. Trust the plugin when asked. That installs it from the GitHub repository.
 
-#### Cursor Agent CLI (terminal)
-
-**Note:** There is currently a bug in the Cursor CLI that ends up pinning the plugin to the initially installed version, so do not use this method at this time. Instead, clone the repo as a local plugin (`cd ~/.cursor/plugins/local/; git clone git@github.com:kensodemann/my-skills.git` )
-
-Use this path if you work in the terminal-based agent rather than the IDE **Customize** panel.
-
-1. Register this repository as a plugin marketplace (scriptable; safe to run in dotfiles or setup scripts):
-   ```bash
-   agent plugin marketplace add https://github.com/kensodemann/my-skills
-   ```
-   Optional: pin a branch, tag, or commit with `--git-ref` (for example `--git-ref v1.0.0`). List or refresh marketplaces with `agent plugin marketplace list` and `agent plugin marketplace update https://github.com/kensodemann/my-skills`.
-2. Start an interactive session from the repo you are working in:
-   ```bash
-   cd /path/to/your-project
-   agent
-   ```
-3. Install the plugin inside the session:
-   - Type **`/plugin`**, open the **Marketplace** tab, select **my-skills**, and confirm install.
-   - Choose **User** (all workspaces on this machine) or **Project / workspace** (current workspace only)—same meaning as in the IDE flow below.
-4. Use skills in the terminal session:
-   - **`/skills`** — list discovered skills and validation hints
-   - **`/review-pull-request`** (or any skill name) — run that skill for the next turn
-   - Or describe the task; the agent can apply a skill when its description matches
-
-There is no documented **`agent plugin install`** command yet; registering the marketplace is CLI-automatable, but choosing the plugin and scope is done through **`/plugin`** in an `agent` session (or once via the IDE **Customize** flow, which also satisfies the CLI for **user** scope).
-
-**Load a local checkout without marketplace install** (development or air-gapped):
+CLI, from any directory:
 
 ```bash
-agent --plugin-dir /path/to/my-skills
+grok plugin install kensodemann/my-skills --trust
 ```
 
-You can pass **`--plugin-dir`** multiple times. Alternatively, clone into `~/.cursor/plugins/local/my-skills/` (see [Local plugin development](#local-plugin-development)) and start a new `agent` session.
+`kensodemann/my-skills` is the GitHub repository. `https://github.com/kensodemann/my-skills` is the same install. `--trust` skips the confirmation prompt and lets the plugin load.
 
-#### Cursor IDE (desktop app)
-
-1. Open **Customize** in the sidebar.
-2. Choose **From GitHub Repository** and enter:
-   `https://github.com/kensodemann/my-skills`
-3. Install the **my-skills** plugin.
-4. Choose scope when prompted:
-   - **User** — Available in **every workspace** on your machine (good default if you want these skills everywhere). Also available in **`agent`** sessions on this machine.
-   - **Project / workspace** — Tied to the **current workspace** only (good if only some repos should see them).
-
-After install, skills appear under **Customize → Skills**. Invoke them from chat with `/skill-name` (for example `/review-pull-request`) or let the agent apply them when the task matches the skill description.
-
-#### Local plugin development
-
-To test changes without publishing:
-
-1. Clone this repository into `~/.cursor/plugins/local/my-skills/` (include `.cursor-plugin/` and `skills/`).
-2. **IDE:** **Developer: Reload Window** (or restart Cursor) and confirm under **Customize**.
-3. **CLI:** Start `agent` again, or run `agent --plugin-dir ~/.cursor/plugins/local/my-skills` from any directory.
+After either install, a skill runs with `/skill-name`. A new session, or `r` in the Plugins tab, picks up the install.
 
 ---
 
