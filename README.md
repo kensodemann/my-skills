@@ -1,6 +1,6 @@
 # Agent Skills
 
-Skills for the path from a written intent to a reviewed pull request. This repo ships both a [Claude Code](https://docs.anthropic.com/en/docs/claude-code) plugin (`.claude-plugin/`) and a [Cursor](https://cursor.com/docs/plugins) plugin (`.cursor-plugin/`). The loop in this README is the one both plugins ship.
+Skills for the path from a written intent to a reviewed pull request. Install them in [Grok Build](#grok-build) from GitHub, or as a [Claude Code](https://docs.anthropic.com/en/docs/claude-code) plugin (`.claude-plugin/`). The loop below is the one those skills implement.
 
 `git-commit`, `create-tests`, and `update-deps` stay outside that loop.
 
@@ -12,7 +12,7 @@ Skills live under [`skills/`](skills/) as standard Agent Skills (`SKILL.md` per 
 
 After [installing](#installation), open the **repository you are working in**. Issue skills read that repo’s `.github/ISSUE_TEMPLATE/` files; run `gh auth login` if you want the agent to create issues with the GitHub CLI.
 
-Invoke a skill with **`/skill-name`** (Cursor IDE, **`agent`**, or Claude Code). **`create-tasks`** and **`update-deps`** run only when you invoke them by name. For the other skills, you can paste a prompt like the samples below—the agent can match the skill from context when the description fits.
+Invoke a skill with **`/skill-name`** in Grok Build or Claude Code. **`create-tasks`** and **`update-deps`** run only when you invoke them by name. For the other skills, you can paste a prompt like the samples below—the agent can match the skill from context when the description fits.
 
 ### Loop
 

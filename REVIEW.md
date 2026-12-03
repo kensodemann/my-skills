@@ -67,6 +67,8 @@ Keep the same punctuation as the other purpose cells (no trailing period).
 
 [DOC-003]
 
+**Disposition:** The opening and invoke line now name Grok Build and Claude Code only. The Cursor product link, IDE/`agent` invoke wording, and `.cursor-plugin/` mention were removed from those paragraphs; the opening points at [Grok Build](#grok-build) for the GitHub install instead of cursor.com plugin docs. The on-disk `.cursor-plugin/` manifest was left in the tree. Open until the reviewer accepts.
+
 **Issue:** The opening still says this repo ships a Claude Code plugin and a Cursor plugin, and that the loop is the one both plugins ship. The invoke line, which this pull request edited, still names Cursor IDE, `agent`, and Claude Code. Installation no longer documents Cursor. It documents Grok Build and Claude Code. Grok Build is not named in the opening or in the invoke line. The repository still contains `.cursor-plugin/plugin.json`.
 
 **Suggestion:** Name the installs the Installation section actually explains, and point at the Cursor manifest in one sentence so the file on disk is not a surprise.
