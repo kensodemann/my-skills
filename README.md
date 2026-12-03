@@ -2,7 +2,7 @@
 
 Skills for the path from a written intent to a reviewed pull request. This repo ships both a [Claude Code](https://docs.anthropic.com/en/docs/claude-code) plugin (`.claude-plugin/`) and a [Cursor](https://cursor.com/docs/plugins) plugin (`.cursor-plugin/`). The loop in this README is the one both plugins ship.
 
-`git-commit`, `create-tests`, and `update-deps` stay outside that loop. `git-commit` commits the current changes with a message chosen from the branch. `create-tests` covers behavior already in the codebase. `update-deps` takes patch and minor npm and pnpm updates.
+`git-commit`, `create-tests`, and `update-deps` stay outside that loop.
 
 Skills live under [`skills/`](skills/) as standard Agent Skills (`SKILL.md` per folder).
 
@@ -29,8 +29,6 @@ Invoke a skill explicitly with **`/skill-name`** (Cursor IDE, **`agent`**, or Cl
 7. The human addresses that feedback with ordinary prompts. No skill owns that turn.
 8. [merge-pull-request](skills/merge-pull-request/) merges the pull request by rebase or squash. It never creates a merge commit. Then it switches to `main`, pulls, and deletes that pull request's local and remote branches.
 
-[git-commit](skills/git-commit/), [create-tests](skills/create-tests/), and [update-deps](skills/update-deps/) stay outside the loop. [git-commit](skills/git-commit/) commits the current changes with a message chosen from the branch. [create-tests](skills/create-tests/) covers behavior already in the codebase. [update-deps](skills/update-deps/) takes patch and minor npm and pnpm updates.
-
 | Skill | Purpose |
 | ----- | ------- |
 | [capture-intent](skills/capture-intent/) | Write an uncommitted root `INTENT.md` and recommend feature, task, or bug |
@@ -43,9 +41,9 @@ Invoke a skill explicitly with **`/skill-name`** (Cursor IDE, **`agent`**, or Cl
 | [create-pull-request](skills/create-pull-request/) | Open a pull request from the branch change. Associate it when the branch names an issue |
 | [review-pull-request](skills/review-pull-request/) | Write `REVIEW.md` only. Do not post on the pull request |
 | [merge-pull-request](skills/merge-pull-request/) | Rebase or squash the pull request, then update `main` and delete the branch |
-| [create-tests](skills/create-tests/) | Vitest tests for behavior already in the codebase. Outside the loop |
-| [update-deps](skills/update-deps/) | Patch and minor npm/pnpm updates. Outside the loop |
-| [git-commit](skills/git-commit/) | Commit the current changes. On `main`, confirm a branch first. Outside the loop |
+| [create-tests](skills/create-tests/) | Tests for behavior already in the codebase. |
+| [update-deps](skills/update-deps/) | Patch and minor npm/pnpm updates. |
+| [git-commit](skills/git-commit/) | Commit the current changes. On `main`, confirm a branch first. |
 
 ### [capture-intent](skills/capture-intent/)
 

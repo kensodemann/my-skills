@@ -24,7 +24,7 @@ No GitHub issue. These are planned changes to [README.md](README.md).
 | Order | Step       | Status | Files        |
 | ----- | ---------- | ------ | ------------ |
 | 1     | [STEP-001] | complete | `README.md`  |
-| 2     | [STEP-002] |        | `README.md`  |
+| 2     | [STEP-002] | complete | `README.md`  |
 | 3     | [STEP-003] |        | `README.md`  |
 | 4     | [STEP-004] |        | `README.md`  |
 | 5     | [STEP-005] |        | `README.md`  |
@@ -57,7 +57,7 @@ Leave every other loop sentence as it is.
 
 ## [STEP-002] State once that three skills sit outside the loop
 
-**Status:**
+**Status:** complete
 
 **Acceptance criteria:** The opening paragraph contains one sentence that `git-commit`, `create-tests`, and `update-deps` sit outside the loop, and it does not restate their purposes. The paragraph between the numbered loop and the skill table is gone. The purpose cells for those three skills do not say they are outside the loop.
 
