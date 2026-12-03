@@ -2,7 +2,7 @@
 
 ## Summary
 
-Reviewed the README diff on [pull request #12](https://github.com/kensodemann/my-skills/pull/12) against the skill files under `skills/` and the Grok Build plugin and skills guides. Root `PLAN.md` is ignored. The loop is renumbered to 1–8, the Grok Build install steps match a direct GitHub install, and the manual table now describes Grok and Claude discovery. Request changes: the opening and the invoke line still describe Cursor while Installation no longer does, and the manual section names a `.grok-plugin/` directory this repository does not contain. DOC-001 is closed: loop item 8 and the merge purpose cell now use the `WIP - ` prefix and the multi-commit condition. DOC-002 is closed: the `git-commit` cell now confirms whether to commit on `main` or create a branch, and the generic `create-tests` cell is accepted.
+Reviewed the README diff on [pull request #12](https://github.com/kensodemann/my-skills/pull/12) against the skill files under `skills/` and the Grok Build plugin and skills guides. Root `PLAN.md` is ignored. The loop is renumbered to 1–8, the Grok Build install steps match a direct GitHub install, and the manual table now describes Grok and Claude discovery. Request changes: the manual section names a `.grok-plugin/` directory this repository does not contain. DOC-001 is closed: loop item 8 and the merge purpose cell now use the `WIP - ` prefix and the multi-commit condition. DOC-002 is closed: the `git-commit` cell now confirms whether to commit on `main` or create a branch, and the generic `create-tests` cell is accepted. DOC-003 is closed: the opening and the invoke line name Grok Build and Claude Code, and the opening notes the Cursor manifest at `.cursor-plugin/`.
 
 ## Finding counts
 
@@ -11,13 +11,13 @@ Reviewed the README diff on [pull request #12](https://github.com/kensodemann/my
 | 🔒 Security concerns (immediate attention) |     0 |
 | ⚡ Performance issues/optimizations        |     0 |
 | 🧹 Code cleanup and maintainability        |     0 |
-| 📚 Documentation gaps                      |     2 |
+| 📚 Documentation gaps                      |     1 |
 | ✅ Positive feedback                       |     3 |
 | 🚨 Critical blockers                       |     0 |
 | 💭 Questions for discussion                |     0 |
-| **Total**                                  |     5 |
+| **Total**                                  |     4 |
 
-Counts are open findings. DOC-001 and DOC-002 are closed and are not included.
+Counts are open findings. DOC-001, DOC-002, and DOC-003 are closed and are not included.
 
 ## Findings
 
@@ -67,7 +67,7 @@ Keep the same punctuation as the other purpose cells (no trailing period).
 
 [DOC-003]
 
-**Disposition:** The opening and invoke line now name Grok Build and Claude Code only. The Cursor product link, IDE/`agent` invoke wording, and `.cursor-plugin/` mention were removed from those paragraphs; the opening points at [Grok Build](#grok-build) for the GitHub install instead of cursor.com plugin docs. The on-disk `.cursor-plugin/` manifest was left in the tree. Open until the reviewer accepts.
+**Status:** Closed. The opening and the invoke line name Grok Build and Claude Code, matching Installation. The opening includes "A Cursor manifest remains at `.cursor-plugin/`."
 
 **Issue:** The opening still says this repo ships a Claude Code plugin and a Cursor plugin, and that the loop is the one both plugins ship. The invoke line, which this pull request edited, still names Cursor IDE, `agent`, and Claude Code. Installation no longer documents Cursor. It documents Grok Build and Claude Code. Grok Build is not named in the opening or in the invoke line. The repository still contains `.cursor-plugin/plugin.json`.
 
