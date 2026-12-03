@@ -2,7 +2,7 @@
 
 ## Summary
 
-Reviewed the README diff on [pull request #12](https://github.com/kensodemann/my-skills/pull/12) against the skill files under `skills/` and the Grok Build plugin and skills guides. Root `PLAN.md` is ignored. The loop is renumbered to 1–8, the Grok Build install steps match a direct GitHub install, and the manual table now describes Grok and Claude discovery. Request changes: the new merge wording squashes on any `WIP` subject, which is broader than `merge-pull-request`; the `create-tests` row no longer says Vitest; the opening and the invoke line still describe Cursor while Installation no longer does; and the manual section names a `.grok-plugin/` directory this repository does not contain.
+Reviewed the README diff on [pull request #12](https://github.com/kensodemann/my-skills/pull/12) against the skill files under `skills/` and the Grok Build plugin and skills guides. Root `PLAN.md` is ignored. The loop is renumbered to 1–8, the Grok Build install steps match a direct GitHub install, and the manual table now describes Grok and Claude discovery. Request changes: the `create-tests` row no longer says Vitest; the opening and the invoke line still describe Cursor while Installation no longer does; and the manual section names a `.grok-plugin/` directory this repository does not contain. DOC-001 is closed: loop item 8 and the merge purpose cell now use the `WIP - ` prefix and the multi-commit condition.
 
 ## Finding counts
 
@@ -11,17 +11,21 @@ Reviewed the README diff on [pull request #12](https://github.com/kensodemann/my
 | 🔒 Security concerns (immediate attention) |     0 |
 | ⚡ Performance issues/optimizations        |     0 |
 | 🧹 Code cleanup and maintainability        |     0 |
-| 📚 Documentation gaps                      |     4 |
+| 📚 Documentation gaps                      |     3 |
 | ✅ Positive feedback                       |     3 |
 | 🚨 Critical blockers                       |     0 |
 | 💭 Questions for discussion                |     0 |
-| **Total**                                  |     7 |
+| **Total**                                  |     6 |
+
+Counts are open findings. DOC-001 is closed and is not included.
 
 ## Findings
 
 ### 📚 Documentation gaps
 
 [DOC-001]
+
+**Status:** Closed. Loop item 8 and the merge purpose cell now state the `WIP - ` prefix and the multi-commit condition, and they treat a single commit as a rebase.
 
 **Issue:** Loop item 8 and the `merge-pull-request` purpose cell say the skill squashes whenever any commit subject is `WIP`. `skills/merge-pull-request/SKILL.md` squashes only when the branch has more than one commit and at least one subject starts with `WIP - ` (the prefix, including the spaces around the hyphen). One commit is a rebase, including a single subject that starts with `WIP - `. A `WIP` mention in a commit body does not count.
 
@@ -42,6 +46,8 @@ Purpose cell:
 **Why:** A reader who follows the README will expect a squash that the skill will not perform. The `WIP - ` prefix is also the subject form `git-commit` writes, so the two skills should use the same token.
 
 [DOC-002]
+
+**Disposition:** The `git-commit` purpose cell was updated to fix the comma splice and to ask whether to commit on `main` or create a branch. The suggested "choose the message from the branch" was not used; the skill formulates the message from the current changes (or from the issue intent on a first commit for an associated branch), so the cell says "with a message based on those changes." The `create-tests` row was left as "Tests for behavior already in the codebase." per the human—Vitest was intentionally not restored. Open until the reviewer accepts.
 
 **Issue:** Two purpose cells that this pull request rewrote no longer match the skills.
 
@@ -116,4 +122,4 @@ Leave the `.codex/skills/` exclusion as it is. Grok Build does not scan that tre
 
 **Suggestion:** Loop item 8 and the merge purpose cell now say that root `PLAN.md` and `REVIEW.md` are removed before the merge when they exist, and that the skill then switches to `main`, pulls, and deletes the pull request's local and remote branches.
 
-**Why:** That is the cleanup and the post-merge sequence in `skills/merge-pull-request/SKILL.md`. The remaining mismatch is the `WIP` condition in [DOC-001](REVIEW.md), not the plan and review removal.
+**Why:** That is the cleanup and the post-merge sequence in `skills/merge-pull-request/SKILL.md`. The `WIP` condition in DOC-001 is closed.
