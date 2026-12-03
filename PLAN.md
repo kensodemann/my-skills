@@ -1,53 +1,124 @@
-# DOC-REFACTOR
+# PLAN — Correct the README
 
-## Summary
+No GitHub issue. These are planned changes to [README.md](README.md).
 
-These are planned changes to [README.md](README.md). Each section below is one change. Work them one by one. Leave a section `open` until that change is done, then set its status to `done` and update the table.
+`README.md` is the only file the steps change. Its loop list numbers the item after the nested rules as `4.`, so the source skips `3.`. The opening paragraph and the paragraph after the loop both say `git-commit`, `create-tests`, and `update-deps` sit outside the loop, and those three table rows say it again. The merge, commit, and dependency descriptions omit behavior the skill files state, and the usage intro says a pasted prompt matches every skill. The Cursor Agent CLI section warns against the marketplace install, then gives that install as the numbered procedure.
 
-| Change | Status |
-| ------ | ------ |
-| Renumber the loop and separate the action from the issue-tree rules | open |
-| State once that three skills sit outside the loop | open |
-| Align the README with behavior the skill files already specify | open |
-| Make the Cursor CLI install steps match the pinning warning | open |
+**Decisions**
 
-## Renumber the loop and separate the action from the issue-tree rules
+- The issue-filing loop item keeps `create-tasks` as its action. The feature, task, and bug rules move into prose directly under that item.
+- One sentence in the opening paragraph states that `git-commit`, `create-tests`, and `update-deps` sit outside the loop. The paragraph between the loop and the skill table is removed. Those three table rows describe purpose only.
+- Skill behavior is added in the merge loop item, the skill table, and the usage intro. The opening paragraph stays that one sentence.
+- Under Cursor Agent CLI, the local clone is the numbered procedure. The marketplace steps stay in a following subsection labeled as set aside by the CLI pinning bug.
 
-status: open
+**Out of scope**
 
-In [Usage → Loop](README.md#loop), the source numbers the item after the nested list as `4.`, so the raw file skips `3.`. GitHub disregards later numbers in an ordered list, and the rendered page shows a continuous 1–8. The source numbers 4–9 display as 3–8.
+- Any file other than `README.md`.
+- The Claude Code, Cursor IDE, Manual, and Contributing sections.
+- Skill files, plugin manifests, and the changelog.
+- Adding a lint, test, or build command.
 
-The four items nested under step 2 are mixed. The first is the `create-tasks` action. The other three are rules: a feature is never planned directly, a task is a child only when the human names a parent feature, and a bug is never a child.
+**File order**
 
-Renumber the loop so the source numbers match the rendered sequence. Keep `create-tasks` as the action in that step. Move the feature, task, and bug rules out of that numbered sublist so they read as rules.
+| Order | Step       | Status | Files        |
+| ----- | ---------- | ------ | ------------ |
+| 1     | [STEP-001] |        | `README.md`  |
+| 2     | [STEP-002] |        | `README.md`  |
+| 3     | [STEP-003] |        | `README.md`  |
+| 4     | [STEP-004] |        | `README.md`  |
 
-## State once that three skills sit outside the loop
+**Commit gate**
 
-status: open
+This repository has no lint, test, or build command. No commit-gate commands are listed. A step is done when its acceptance criteria hold. The human commits.
 
-`git-commit`, `create-tests`, and `update-deps` are described as outside the loop in three places:
+## [STEP-001] Renumber the loop and separate the rules
 
-- The paragraph under the title, before [Usage](README.md#usage).
-- The paragraph after the numbered loop and before the skill table.
-- The purpose column of those three rows in the skill table.
+**Status:**
 
-Keep one statement that those three skills sit outside the loop. Leave the table as the catalog of each skill’s purpose, without repeating the outside-the-loop sentence in both prose paragraphs.
+**Acceptance criteria:** In the Usage loop, the source numbers run 1 through 8 with no skipped number. `create-tasks` is the action in the issue-filing item. The feature, task, and bug rules sit in prose under that item and are not numbered loop steps.
 
-## Align the README with behavior the skill files already specify
+**Files**
 
-status: open
+1. `README.md` — the ordered list under `### Loop`.
 
-Four README descriptions omit behavior that the skill file states, or they claim a matching rule that two skills turn off. Update the loop text, the skill table, and the usage intro so each of these is visible.
+**Change**
 
-- `git-commit` pushes after a successful commit. The README describes choosing the message from the branch and, on `main`, confirming a branch first.
-- `merge-pull-request` removes a root `PLAN.md` and `REVIEW.md` before merging when they exist. It squashes when any commit subject is `WIP`, and it uses the first commit’s message. The README says it merges by rebase or squash, never with a merge commit, then switches to `main`, pulls, and deletes the branch.
-- `update-deps` leaves major upgrades unapplied and writes `update-report.md`. The README says it takes patch and minor npm and pnpm updates.
-- `create-tasks` and `update-deps` set `disable-model-invocation: true`, so they run when named. The usage intro says a pasted prompt is enough for the agent to match a skill from context. Say that those two run only when invoked by name, and that the other skills can match from context.
+Renumber the loop so the source numbers match the rendered sequence. The item written as `4.` becomes `3.`, and each later item follows in order, through the merge item as `8.`.
 
-## Make the Cursor CLI install steps match the pinning warning
+Keep `create-tasks` as the action inside the issue-filing item. Move these three rules out of that item's numbered sublist into prose directly under the item: a feature is never planned directly, a task is a child only when the human names a parent feature, and a bug is never a child.
 
-status: open
+Leave every other loop sentence as it is.
 
-Under [Cursor Agent CLI (terminal)](README.md#cursor-agent-cli-terminal), the note says a Cursor CLI bug pins the plugin to the version from the first install, and it says to clone the repo into `~/.cursor/plugins/local/` instead. The numbered procedure under that note is the marketplace install: `agent plugin marketplace add`, then `/plugin` inside an `agent` session. The clone path is a parenthetical in the note.
+**Done when:** the acceptance criteria hold. No commit-gate commands are listed.
 
-Make the local-clone path the procedure in that section. Keep the marketplace steps available as the method the note currently sets aside, labeled so they are separate from the steps to follow.
+**Commit:** No commit-gate commands. The human commits.
+
+## [STEP-002] State once that three skills sit outside the loop
+
+**Status:**
+
+**Acceptance criteria:** The opening paragraph contains one sentence that `git-commit`, `create-tests`, and `update-deps` sit outside the loop, and it does not restate their purposes. The paragraph between the numbered loop and the skill table is gone. The purpose cells for those three skills do not say they are outside the loop.
+
+**Files**
+
+1. `README.md` — the paragraph under the title, the paragraph after the numbered loop, and the `create-tests`, `update-deps`, and `git-commit` rows of the skill table.
+
+**Change**
+
+In the paragraph under the title, keep one sentence that names `git-commit`, `create-tests`, and `update-deps` as outside the loop. Remove the purpose clauses for those three skills from that paragraph.
+
+Remove the paragraph after the numbered loop that repeats the same outside-the-loop statement and the same three purposes.
+
+In the skill table, remove the trailing "Outside the loop" from the `create-tests`, `update-deps`, and `git-commit` purpose cells. Leave the rest of each purpose cell as it is. [STEP-003] adds the missing behavior to those cells.
+
+**Done when:** the acceptance criteria hold. No commit-gate commands are listed.
+
+**Commit:** No commit-gate commands. The human commits.
+
+## [STEP-003] Align the README with the skill files
+
+**Status:**
+
+**Acceptance criteria:** The merge loop item and the `merge-pull-request` table row include removing a root `PLAN.md` and `REVIEW.md` when they exist, and squashing when any commit subject is `WIP` using the first commit's message. The `git-commit` table row includes the push after a successful commit. The `update-deps` table row includes leaving major upgrades unapplied and writing `update-report.md`. The usage intro says `create-tasks` and `update-deps` run only when invoked by name, and that the other skills can match from context.
+
+**Files**
+
+1. `README.md` — the merge item in the Usage loop, the skill-table rows for `git-commit`, `merge-pull-request`, and `update-deps`, and the usage intro that tells the reader to invoke a skill or paste a prompt.
+
+**Change**
+
+Update the merge loop item and the `merge-pull-request` table row. Keep rebase or squash, never a merge commit, then switch to `main`, pull, and delete the pull request's local and remote branches. Add that the skill removes a root `PLAN.md` and `REVIEW.md` before merging when they exist, squashes when any commit subject is `WIP`, and uses the first commit's message.
+
+Update the `git-commit` table row so it also says the skill pushes after a successful commit. Keep the message chosen from the branch and the confirmation before committing on `main`.
+
+Update the `update-deps` table row so it also says the skill leaves major upgrades unapplied and writes `update-report.md`. Keep patch and minor npm and pnpm updates.
+
+Update the usage intro. Say that `create-tasks` and `update-deps` run only when invoked by name. Say that the other skills can match from a pasted prompt when the description fits.
+
+Leave the opening paragraph as the single outside-the-loop sentence from [STEP-002].
+
+**Done when:** the acceptance criteria hold. No commit-gate commands are listed.
+
+**Commit:** No commit-gate commands. The human commits.
+
+## [STEP-004] Match the Cursor CLI steps to the pinning warning
+
+**Status:**
+
+**Acceptance criteria:** Under Cursor Agent CLI, the numbered procedure is the local clone into `~/.cursor/plugins/local/`. The marketplace install remains later in that section, under a label that it is set aside because the CLI pins the plugin to the first installed version.
+
+**Files**
+
+1. `README.md` — the `#### Cursor Agent CLI (terminal)` section.
+
+**Change**
+
+Make the local-clone path the numbered procedure in that section. The steps clone this repo into `~/.cursor/plugins/local/my-skills` and start `agent` again, or run `agent --plugin-dir ~/.cursor/plugins/local/my-skills`.
+
+Move the current marketplace steps (`agent plugin marketplace add`, then `/plugin` inside an `agent` session) into a following subsection. Label that subsection as the method set aside by the CLI bug that pins the plugin to the version from the first install.
+
+Leave the Cursor IDE, local plugin development, Claude Code, and Manual sections unchanged.
+
+**Done when:** the acceptance criteria hold. No commit-gate commands are listed.
+
+**Commit:** No commit-gate commands. The human commits.
