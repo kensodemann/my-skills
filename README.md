@@ -27,7 +27,7 @@ Invoke a skill with **`/skill-name`** (Cursor IDE, **`agent`**, or Claude Code).
 5. [create-pull-request](skills/create-pull-request/) opens the pull request. The title and body come from the change. A branch named for a GitHub issue associates the pull request with that issue.
 6. [review-pull-request](skills/review-pull-request/) writes `REVIEW.md` and does not post on the pull request.
 7. The human addresses that feedback with ordinary prompts. No skill owns that turn.
-8. [merge-pull-request](skills/merge-pull-request/) merges the pull request by rebase or squash. It never creates a merge commit. When a root `PLAN.md` or `REVIEW.md` exists on the branch, the skill removes them before merging. When any commit subject is `WIP`, it squashes and uses the first commit's message. Then it switches to `main`, pulls, and deletes that pull request's local and remote branches.
+8. [merge-pull-request](skills/merge-pull-request/) merges the pull request by rebase or squash. It never creates a merge commit. When a root `PLAN.md` or `REVIEW.md` exists on the branch, the skill removes them before merging. When the branch has more than one commit and any subject starts with `WIP - `, it squashes and uses the first commit's message. A single commit is a rebase. Then it switches to `main`, pulls, and deletes that pull request's local and remote branches.
 
 | Skill | Purpose |
 | ----- | ------- |
@@ -40,7 +40,7 @@ Invoke a skill with **`/skill-name`** (Cursor IDE, **`agent`**, or Claude Code).
 | [implement-next-step](skills/implement-next-step/) | Implement the next incomplete step, including `tests only`, and mark it complete after the human validates it |
 | [create-pull-request](skills/create-pull-request/) | Open a pull request from the branch change. Associate it when the branch names an issue |
 | [review-pull-request](skills/review-pull-request/) | Write `REVIEW.md` only. Do not post on the pull request |
-| [merge-pull-request](skills/merge-pull-request/) | Rebase or squash the pull request, remove root `PLAN.md` and `REVIEW.md` when they exist, squash with the first commit's message when any subject is `WIP`, then update `main` and delete the branch |
+| [merge-pull-request](skills/merge-pull-request/) | Rebase, or squash with the first commit's message when the branch has more than one commit and any subject starts with `WIP - `. Remove root `PLAN.md` and `REVIEW.md` when they exist, then update `main` and delete the branch |
 | [create-tests](skills/create-tests/) | Tests for behavior already in the codebase. |
 | [update-deps](skills/update-deps/) | Patch and minor npm/pnpm updates. Leaves major upgrades unapplied and writes `update-report.md`. |
 | [git-commit](skills/git-commit/) | Commit the current changes with a message chosen from the branch, push after a successful commit. On `main`, confirm a branch first. |
