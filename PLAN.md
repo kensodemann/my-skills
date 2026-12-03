@@ -23,7 +23,7 @@ No GitHub issue. These are planned changes to [README.md](README.md).
 
 | Order | Step       | Status | Files        |
 | ----- | ---------- | ------ | ------------ |
-| 1     | [STEP-001] |        | `README.md`  |
+| 1     | [STEP-001] | complete | `README.md`  |
 | 2     | [STEP-002] |        | `README.md`  |
 | 3     | [STEP-003] |        | `README.md`  |
 | 4     | [STEP-004] |        | `README.md`  |
@@ -35,7 +35,7 @@ This repository has no lint, test, or build command. No commit-gate commands are
 
 ## [STEP-001] Renumber the loop and separate the rules
 
-**Status:**
+**Status:** complete
 
 **Acceptance criteria:** In the Usage loop, the source numbers run 1 through 8 with no skipped number. `create-tasks` is the action in the issue-filing item. The feature, task, and bug rules sit in prose under that item and are not numbered loop steps.
 
