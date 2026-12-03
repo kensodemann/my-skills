@@ -2,7 +2,7 @@
 
 ## Summary
 
-Reviewed the README diff on [pull request #12](https://github.com/kensodemann/my-skills/pull/12) against the skill files under `skills/` and the Grok Build plugin and skills guides. Root `PLAN.md` is ignored. The loop is renumbered to 1–8, the Grok Build install steps match a direct GitHub install, and the manual table now describes Grok and Claude discovery. Request changes: the manual section names a `.grok-plugin/` directory this repository does not contain. DOC-001 is closed: loop item 8 and the merge purpose cell now use the `WIP - ` prefix and the multi-commit condition. DOC-002 is closed: the `git-commit` cell now confirms whether to commit on `main` or create a branch, and the generic `create-tests` cell is accepted. DOC-003 is closed: the opening and the invoke line name Grok Build and Claude Code, and the opening notes the Cursor manifest at `.cursor-plugin/`.
+Reviewed the README diff on [pull request #12](https://github.com/kensodemann/my-skills/pull/12) against the skill files under `skills/` and the Grok Build plugin and skills guides. Root `PLAN.md` is ignored. The loop is renumbered to 1–8, the Grok Build install steps match a direct GitHub install, and the manual table now describes Grok and Claude discovery. Approve. DOC-001 is closed: loop item 8 and the merge purpose cell now use the `WIP - ` prefix and the multi-commit condition. DOC-002 is closed: the `git-commit` cell now confirms whether to commit on `main` or create a branch, and the generic `create-tests` cell is accepted. DOC-003 is closed: the opening and the invoke line name Grok Build and Claude Code, and the opening notes the Cursor manifest at `.cursor-plugin/`. DOC-004 is closed: the manual sentence names `.claude-plugin/` and `.cursor-plugin/`, and the discovery table has user and project `.cursor/skills/` rows.
 
 ## Finding counts
 
@@ -11,13 +11,13 @@ Reviewed the README diff on [pull request #12](https://github.com/kensodemann/my
 | 🔒 Security concerns (immediate attention) |     0 |
 | ⚡ Performance issues/optimizations        |     0 |
 | 🧹 Code cleanup and maintainability        |     0 |
-| 📚 Documentation gaps                      |     1 |
+| 📚 Documentation gaps                      |     0 |
 | ✅ Positive feedback                       |     3 |
 | 🚨 Critical blockers                       |     0 |
 | 💭 Questions for discussion                |     0 |
-| **Total**                                  |     4 |
+| **Total**                                  |     3 |
 
-Counts are open findings. DOC-001, DOC-002, and DOC-003 are closed and are not included.
+Counts are open findings. DOC-001, DOC-002, DOC-003, and DOC-004 are closed and are not included.
 
 ## Findings
 
@@ -86,6 +86,8 @@ If Cursor install should stay in this README, restore a short Cursor section ins
 **Why:** The first screen and the install section currently describe different products. Someone who follows the opening looking for Cursor steps will not find them, and someone who just installed for Grok Build is told to invoke skills in Cursor IDE or `agent`.
 
 [DOC-004]
+
+**Status:** Closed. The manual sentence names `.claude-plugin/` and `.cursor-plugin/`. The discovery table includes `~/.cursor/skills/<skill-name>/` and `.cursor/skills/<skill-name>/`. The `.codex/skills/` exclusion is unchanged.
 
 **Issue:** The manual-setup sentence now says you do not need to copy `.grok-plugin/` or `.claude-plugin/` unless you are packaging your own plugin. This repository has `.claude-plugin/` and `.cursor-plugin/`. It has no `.grok-plugin/` directory. Below the discovery table, the README says Grok Build scans `.cursor/skills/` by default, but the table has no user or project row for that path, so the scope of the scan is not shown.
 

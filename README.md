@@ -203,7 +203,7 @@ Tagged releases attach `my-skills-vX.Y.Z.zip` containing only the `skills/` tree
 
 ### Manual
 
-Manual setup means copying **one or more** folders from `skills/<skill-name>/` (each folder contains a `SKILL.md`) into a directory your agent already scans. You do **not** need to copy `.grok-plugin/` or `.claude-plugin/` unless you are packaging your own plugin.
+Manual setup means copying **one or more** folders from `skills/<skill-name>/` (each folder contains a `SKILL.md`) into a directory your agent already scans. You do **not** need to copy `.claude-plugin/` or `.cursor-plugin/` unless you are packaging your own plugin.
 
 Use manual install when you want **only some skills**, a **fork or pin** of one skill, or to **vendor** skills into a repo’s git history.
 
@@ -219,6 +219,8 @@ Paths are grouped by **who sees them** and **which tools** pick them up.
 | `.agents/skills/<skill-name>/` | Project | Yes | — | Alternate Agent Skills path in the project |
 | `~/.claude/skills/<skill-name>/` | User | Yes | Yes | Personal skills. Loads as `<name>@skills-dir` only when the folder contains `.claude-plugin/plugin.json`; a folder with only `SKILL.md` is a plain skill |
 | `.claude/skills/<skill-name>/` | Project | Yes | Yes | Project-vendored skills via git. A project `@skills-dir` plugin loads from the session’s primary working directory after workspace trust; it does not walk parent directories the way a plain skill does |
+| `~/.cursor/skills/<skill-name>/` | User (this machine) | Yes | — | Cursor layout that Grok Build scans by default |
+| `.cursor/skills/<skill-name>/` | Project (this repo) | Yes | — | Project Cursor layout that Grok Build scans by default |
 
 Grok Build scans `.claude/skills/` and `.cursor/skills/` by default. It does not scan `.codex/skills/`.
 
