@@ -2,7 +2,7 @@
 
 ## Summary
 
-Reviewed the README diff on [pull request #12](https://github.com/kensodemann/my-skills/pull/12) against the skill files under `skills/` and the Grok Build plugin and skills guides. Root `PLAN.md` is ignored. The loop is renumbered to 1–8, the Grok Build install steps match a direct GitHub install, and the manual table now describes Grok and Claude discovery. Request changes: the `create-tests` row no longer says Vitest; the opening and the invoke line still describe Cursor while Installation no longer does; and the manual section names a `.grok-plugin/` directory this repository does not contain. DOC-001 is closed: loop item 8 and the merge purpose cell now use the `WIP - ` prefix and the multi-commit condition.
+Reviewed the README diff on [pull request #12](https://github.com/kensodemann/my-skills/pull/12) against the skill files under `skills/` and the Grok Build plugin and skills guides. Root `PLAN.md` is ignored. The loop is renumbered to 1–8, the Grok Build install steps match a direct GitHub install, and the manual table now describes Grok and Claude discovery. Request changes: the opening and the invoke line still describe Cursor while Installation no longer does, and the manual section names a `.grok-plugin/` directory this repository does not contain. DOC-001 is closed: loop item 8 and the merge purpose cell now use the `WIP - ` prefix and the multi-commit condition. DOC-002 is closed: the `git-commit` cell now confirms whether to commit on `main` or create a branch, and the generic `create-tests` cell is accepted.
 
 ## Finding counts
 
@@ -11,13 +11,13 @@ Reviewed the README diff on [pull request #12](https://github.com/kensodemann/my
 | 🔒 Security concerns (immediate attention) |     0 |
 | ⚡ Performance issues/optimizations        |     0 |
 | 🧹 Code cleanup and maintainability        |     0 |
-| 📚 Documentation gaps                      |     3 |
+| 📚 Documentation gaps                      |     2 |
 | ✅ Positive feedback                       |     3 |
 | 🚨 Critical blockers                       |     0 |
 | 💭 Questions for discussion                |     0 |
-| **Total**                                  |     6 |
+| **Total**                                  |     5 |
 
-Counts are open findings. DOC-001 is closed and is not included.
+Counts are open findings. DOC-001 and DOC-002 are closed and are not included.
 
 ## Findings
 
@@ -47,7 +47,7 @@ Purpose cell:
 
 [DOC-002]
 
-**Disposition:** The `git-commit` purpose cell was updated to fix the comma splice and to ask whether to commit on `main` or create a branch. The suggested "choose the message from the branch" was not used; the skill formulates the message from the current changes (or from the issue intent on a first commit for an associated branch), so the cell says "with a message based on those changes." The `create-tests` row was left as "Tests for behavior already in the codebase." per the human—Vitest was intentionally not restored. Open until the reviewer accepts.
+**Status:** Closed. The `git-commit` cell now asks whether to commit on `main` or create a branch, and the comma splice is gone. The `create-tests` cell stays "Tests for behavior already in the codebase." Dropping Vitest leaves that sentence true and less precise. The skill will be made generic shortly, so restoring Vitest in the table is not required.
 
 **Issue:** Two purpose cells that this pull request rewrote no longer match the skills.
 
