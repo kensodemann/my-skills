@@ -27,7 +27,7 @@ No GitHub issue. These are planned changes to [README.md](README.md).
 | 2     | [STEP-002] | complete | `README.md`  |
 | 3     | [STEP-003] | complete | `README.md`  |
 | 4     | [STEP-004] | complete | `README.md`  |
-| 5     | [STEP-005] |        | `README.md`  |
+| 5     | [STEP-005] | complete | `README.md`  |
 
 **Commit gate**
 
@@ -143,7 +143,7 @@ Leave the Claude Code and Manual sections unchanged.
 
 ## [STEP-005] Clean up the Manual section
 
-**Status:**
+**Status:** complete
 
 **Acceptance criteria:** The Manual section documents Grok Build copy paths, `~/.grok/skills/<skill-name>/` and `.grok/skills/<skill-name>/`, in the table and in both examples. It has no Cursor or Codex discovery path. The Claude path notes match Claude Code's current skill and `@skills-dir` rules. The nested-folder, reload, and plugin-comparison text matches Grok Build and Claude Code.
 

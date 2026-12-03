@@ -203,7 +203,7 @@ Tagged releases attach `my-skills-vX.Y.Z.zip` containing only the `skills/` tree
 
 ### Manual
 
-Manual setup means copying **one or more** folders from `skills/<skill-name>/` (each folder contains a `SKILL.md`) into a directory your agent already scans. You do **not** need to copy `.claude-plugin/` or `.cursor-plugin/` unless you are packaging your own plugin.
+Manual setup means copying **one or more** folders from `skills/<skill-name>/` (each folder contains a `SKILL.md`) into a directory your agent already scans. You do **not** need to copy `.grok-plugin/` or `.claude-plugin/` unless you are packaging your own plugin.
 
 Use manual install when you want **only some skills**, a **fork or pin** of one skill, or to **vendor** skills into a repo’s git history.
 
@@ -211,51 +211,48 @@ Use manual install when you want **only some skills**, a **fork or pin** of one 
 
 Paths are grouped by **who sees them** and **which tools** pick them up.
 
-| Location | Scope | Cursor | Claude Code | Typical use |
-| -------- | ----- | :----: | :---------: | ----------- |
-| `~/.cursor/skills/<skill-name>/` | User (this machine) | Yes | — | Personal default in Cursor for all projects |
-| `.cursor/skills/<skill-name>/` | Project (this repo) | Yes | — | Team-shared Cursor skills committed with the project |
-| `~/.agents/skills/<skill-name>/` | User | Yes | — | Same as `~/.cursor/skills/` (alternate Agent Skills path) |
-| `.agents/skills/<skill-name>/` | Project | Yes | — | Same as `.cursor/skills/` (alternate path) |
-| `~/.claude/skills/<skill-name>/` | User | Yes* | Yes | Personal skills; Claude also auto-loads `@skills-dir` plugins here |
-| `.claude/skills/<skill-name>/` | Project | Yes* | Yes | Project-vendored skills; shared via git |
-| `~/.codex/skills/<skill-name>/` | User | Yes* | — | Codex-compatible alias (Cursor discovers it) |
-| `.codex/skills/<skill-name>/` | Project | Yes* | — | Project Codex-compatible alias |
+| Location | Scope | Grok Build | Claude Code | Typical use |
+| -------- | ----- | :--------: | :---------: | ----------- |
+| `~/.grok/skills/<skill-name>/` | User (this machine) | Yes | — | Personal default in Grok Build for all projects |
+| `.grok/skills/<skill-name>/` | Project (this repo) | Yes | — | Team-shared Grok Build skills committed with the project |
+| `~/.agents/skills/<skill-name>/` | User | Yes | — | Alternate Agent Skills path at user scope |
+| `.agents/skills/<skill-name>/` | Project | Yes | — | Alternate Agent Skills path in the project |
+| `~/.claude/skills/<skill-name>/` | User | Yes | Yes | Personal skills. Loads as `<name>@skills-dir` only when the folder contains `.claude-plugin/plugin.json`; a folder with only `SKILL.md` is a plain skill |
+| `.claude/skills/<skill-name>/` | Project | Yes | Yes | Project-vendored skills via git. A project `@skills-dir` plugin loads from the session’s primary working directory after workspace trust; it does not walk parent directories the way a plain skill does |
 
-\*Cursor treats `.claude/skills/` and `.codex/skills/` as **compatibility** paths—handy if you already use those layouts for Claude Code and want one copy on disk for both tools.
+Grok Build scans `.claude/skills/` and `.cursor/skills/` by default. It does not scan `.codex/skills/`.
 
 **What “user” vs “project” means**
 
 - **User** paths live under your home directory. They apply across repositories on this machine, are **not** committed to git, and are appropriate for personal preferences or trying a skill before adding it to a repo.
-- **Project** paths live inside a repository (or monorepo subtree). They are **version-controlled** with the project, so everyone who clones the repo gets the same skills. In monorepos, nested folders such as `apps/web/.cursor/skills/` are supported; skills there are scoped to that part of the tree.
-
-**Cloud / remote agents (Cursor)** — User skills under `~/.cursor/skills/` can be synced for cloud agents via **Settings → Agents → Sync Skills for Cloud Agents**. Project skills ride along when the remote environment has the repo checked out.
+- **Project** paths live inside a repository (or monorepo subtree). They are **version-controlled** with the project, so everyone who clones the repo gets the same skills. In monorepos, nested folders such as `apps/web/.grok/skills/` or `apps/web/.claude/skills/` are supported; skills there are scoped to that part of the tree. Grok Build loads a nested skill directory when the session starts in that directory or in a child of it, because discovery walks from the working directory up to the repo root. A session started at the repo root does not load a nested directory below it at startup. For Claude Code, a nested `.claude/skills/` below the start directory loads the first time Claude reads or edits a file there.
 
 #### Example: copy one skill into a project
 
 From this repository’s root:
 
 ```bash
-mkdir -p /path/to/your-repo/.cursor/skills
-cp -R skills/review-pull-request /path/to/your-repo/.cursor/skills/
+mkdir -p /path/to/your-repo/.grok/skills
+cp -R skills/review-pull-request /path/to/your-repo/.grok/skills/
 ```
 
-Commit `.cursor/skills/review-pull-request/` if you want the team to share it.
+Commit `.grok/skills/review-pull-request/` if you want the team to share it.
 
 #### Example: symlink while developing this repo
 
 ```bash
-mkdir -p ~/.cursor/skills
-ln -s /path/to/my-skills/skills/review-pull-request ~/.cursor/skills/review-pull-request
+mkdir -p ~/.grok/skills
+ln -s /path/to/my-skills/skills/review-pull-request ~/.grok/skills/review-pull-request
 ```
 
-Reload the window so Cursor rescans skill directories.
+Grok Build reloads skills when the files change on disk. For Claude Code, run `/reload-skills` when a new skill does not appear. Live change detection covers `SKILL.md` text.
 
 #### Plugin install vs manual copy
 
 | Approach | Pros | Tradeoffs |
 | -------- | ---- | --------- |
-| **Plugin install** (Cursor or Claude) | All skills, metadata, and updates through the marketplace; matches this repo’s release workflow | Installs the whole plugin bundle |
+| **Plugin install** (Grok Build) | All skills and metadata; installs from the GitHub repo as in [Grok Build](#grok-build) above; update with `grok plugin update` | Installs the whole plugin bundle |
+| **Plugin install** (Claude Code) | All skills and metadata; installs from the marketplace as in [Claude Code](#claude-code) above | Installs the whole plugin bundle |
 | **Manual copy** | Cherry-pick skills; full control in git | You manage updates yourself; must use a discovery path (not root `skills/` here) |
 
 ---
