@@ -2,19 +2,19 @@
 
 No GitHub issue. These are planned changes to [README.md](README.md).
 
-`README.md` is the only file the steps change. Its loop list numbers the item after the nested rules as `4.`, so the source skips `3.`. The opening paragraph and the paragraph after the loop both say `git-commit`, `create-tests`, and `update-deps` sit outside the loop, and those three table rows say it again. The merge, commit, and dependency descriptions omit behavior the skill files state, and the usage intro says a pasted prompt matches every skill. The Cursor Agent CLI section warns against the marketplace install, then gives that install as the numbered procedure.
+`README.md` is the only file the steps change. Its loop list numbers the item after the nested rules as `4.`, so the source skips `3.`. The opening paragraph and the paragraph after the loop both say `git-commit`, `create-tests`, and `update-deps` sit outside the loop, and those three table rows say it again. The merge, commit, and dependency descriptions omit behavior the skill files state, and the usage intro says a pasted prompt matches every skill. The Installation section documents Cursor, including a marketplace install for the CLI and a GitHub install for the IDE.
 
 **Decisions**
 
 - The issue-filing loop item keeps `create-tasks` as its action. The feature, task, and bug rules move into prose directly under that item.
 - One sentence in the opening paragraph states that `git-commit`, `create-tests`, and `update-deps` sit outside the loop. The paragraph between the loop and the skill table is removed. Those three table rows describe purpose only.
 - Skill behavior is added in the merge loop item, the skill table, and the usage intro. The opening paragraph stays that one sentence.
-- Under Cursor Agent CLI, the local clone is the numbered procedure. The marketplace steps stay in a following subsection labeled as set aside by the CLI pinning bug.
+- The `### Cursor` section is replaced by a `### Grok Build` section. Desktop and CLI both install `kensodemann/my-skills` directly from GitHub. The section does not document a marketplace.
 
 **Out of scope**
 
 - Any file other than `README.md`.
-- The Claude Code, Cursor IDE, Manual, and Contributing sections.
+- The Claude Code, Manual, and Contributing sections.
 - Skill files, plugin manifests, and the changelog.
 - Adding a lint, test, or build command.
 
@@ -101,23 +101,39 @@ Leave the opening paragraph as the single outside-the-loop sentence from [STEP-0
 
 **Commit:** No commit-gate commands. The human commits.
 
-## [STEP-004] Match the Cursor CLI steps to the pinning warning
+## [STEP-004] Replace the Cursor section with Grok Build install steps
 
 **Status:**
 
-**Acceptance criteria:** Under Cursor Agent CLI, the numbered procedure is the local clone into `~/.cursor/plugins/local/`. The marketplace install remains later in that section, under a label that it is set aside because the CLI pins the plugin to the first installed version.
+**Acceptance criteria:** The `### Cursor` section is gone, including the Agent CLI, IDE, and local plugin development subsections. A `### Grok Build` section explains a desktop install and a CLI install. Both install `kensodemann/my-skills` directly from GitHub. The section contains no marketplace install.
 
 **Files**
 
-1. `README.md` — the `#### Cursor Agent CLI (terminal)` section.
+1. `README.md` — the `### Cursor` section under Installation, from that heading through the end of Local plugin development.
 
 **Change**
 
-Make the local-clone path the numbered procedure in that section. The steps clone this repo into `~/.cursor/plugins/local/my-skills` and start `agent` again, or run `agent --plugin-dir ~/.cursor/plugins/local/my-skills`.
+Delete the `### Cursor` section: the intro, Cursor Agent CLI, Cursor IDE, and Local plugin development.
 
-Move the current marketplace steps (`agent plugin marketplace add`, then `/plugin` inside an `agent` session) into a following subsection. Label that subsection as the method set aside by the CLI bug that pins the plugin to the version from the first install.
+Put a `### Grok Build` section in its place. It has two install paths, and neither one adds or browses a marketplace.
 
-Leave the Cursor IDE, local plugin development, Claude Code, and Manual sections unchanged.
+Desktop, inside a Grok Build session:
+
+1. Open `/plugins`.
+2. Press `a` and enter `kensodemann/my-skills`, or `https://github.com/kensodemann/my-skills`.
+3. Trust the plugin when asked. That installs it from the GitHub repository.
+
+CLI, from any directory:
+
+```bash
+grok plugin install kensodemann/my-skills --trust
+```
+
+`kensodemann/my-skills` is the GitHub repository. `https://github.com/kensodemann/my-skills` is the same install. `--trust` skips the confirmation prompt and lets the plugin load.
+
+After either install, a skill runs with `/skill-name`. A new session, or `r` in the Plugins tab, picks up the install.
+
+Leave the Claude Code and Manual sections unchanged.
 
 **Done when:** the acceptance criteria hold. No commit-gate commands are listed.
 
