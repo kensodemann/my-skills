@@ -25,7 +25,7 @@ No GitHub issue. These are planned changes to [README.md](README.md).
 | ----- | ---------- | ------ | ------------ |
 | 1     | [STEP-001] | complete | `README.md`  |
 | 2     | [STEP-002] | complete | `README.md`  |
-| 3     | [STEP-003] |        | `README.md`  |
+| 3     | [STEP-003] | complete | `README.md`  |
 | 4     | [STEP-004] |        | `README.md`  |
 | 5     | [STEP-005] |        | `README.md`  |
 
@@ -79,7 +79,7 @@ In the skill table, remove the trailing "Outside the loop" from the `create-test
 
 ## [STEP-003] Align the README with the skill files
 
-**Status:**
+**Status:** complete
 
 **Acceptance criteria:** The merge loop item and the `merge-pull-request` table row include removing a root `PLAN.md` and `REVIEW.md` when they exist, and squashing when any commit subject is `WIP` using the first commit's message. The `git-commit` table row includes the push after a successful commit. The `update-deps` table row includes leaving major upgrades unapplied and writing `update-report.md`. The usage intro says `create-tasks` and `update-deps` run only when invoked by name, and that the other skills can match from context.
 

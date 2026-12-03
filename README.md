@@ -12,7 +12,7 @@ Skills live under [`skills/`](skills/) as standard Agent Skills (`SKILL.md` per 
 
 After [installing](#installation), open the **repository you are working in**. Issue skills read that repo’s `.github/ISSUE_TEMPLATE/` files; run `gh auth login` if you want the agent to create issues with the GitHub CLI.
 
-Invoke a skill explicitly with **`/skill-name`** (Cursor IDE, **`agent`**, or Claude Code), or paste a prompt like the samples below—the agent should match the skill from context.
+Invoke a skill with **`/skill-name`** (Cursor IDE, **`agent`**, or Claude Code). **`create-tasks`** and **`update-deps`** run only when you invoke them by name. For the other skills, you can paste a prompt like the samples below—the agent can match the skill from context when the description fits.
 
 ### Loop
 
@@ -27,7 +27,7 @@ Invoke a skill explicitly with **`/skill-name`** (Cursor IDE, **`agent`**, or Cl
 5. [create-pull-request](skills/create-pull-request/) opens the pull request. The title and body come from the change. A branch named for a GitHub issue associates the pull request with that issue.
 6. [review-pull-request](skills/review-pull-request/) writes `REVIEW.md` and does not post on the pull request.
 7. The human addresses that feedback with ordinary prompts. No skill owns that turn.
-8. [merge-pull-request](skills/merge-pull-request/) merges the pull request by rebase or squash. It never creates a merge commit. Then it switches to `main`, pulls, and deletes that pull request's local and remote branches.
+8. [merge-pull-request](skills/merge-pull-request/) merges the pull request by rebase or squash. It never creates a merge commit. When a root `PLAN.md` or `REVIEW.md` exists on the branch, the skill removes them before merging. When any commit subject is `WIP`, it squashes and uses the first commit's message. Then it switches to `main`, pulls, and deletes that pull request's local and remote branches.
 
 | Skill | Purpose |
 | ----- | ------- |
@@ -40,10 +40,10 @@ Invoke a skill explicitly with **`/skill-name`** (Cursor IDE, **`agent`**, or Cl
 | [implement-next-step](skills/implement-next-step/) | Implement the next incomplete step, including `tests only`, and mark it complete after the human validates it |
 | [create-pull-request](skills/create-pull-request/) | Open a pull request from the branch change. Associate it when the branch names an issue |
 | [review-pull-request](skills/review-pull-request/) | Write `REVIEW.md` only. Do not post on the pull request |
-| [merge-pull-request](skills/merge-pull-request/) | Rebase or squash the pull request, then update `main` and delete the branch |
+| [merge-pull-request](skills/merge-pull-request/) | Rebase or squash the pull request, remove root `PLAN.md` and `REVIEW.md` when they exist, squash with the first commit's message when any subject is `WIP`, then update `main` and delete the branch |
 | [create-tests](skills/create-tests/) | Tests for behavior already in the codebase. |
-| [update-deps](skills/update-deps/) | Patch and minor npm/pnpm updates. |
-| [git-commit](skills/git-commit/) | Commit the current changes. On `main`, confirm a branch first. |
+| [update-deps](skills/update-deps/) | Patch and minor npm/pnpm updates. Leaves major upgrades unapplied and writes `update-report.md`. |
+| [git-commit](skills/git-commit/) | Commit the current changes with a message chosen from the branch, push after a successful commit. On `main`, confirm a branch first. |
 
 ### [capture-intent](skills/capture-intent/)
 
