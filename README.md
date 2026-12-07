@@ -22,7 +22,7 @@ Invoke a skill with **`/skill-name`** in Grok Build or Claude Code. **`create-ta
    2. A feature is never planned directly.
    3. A task is one unit of work: [create-task](skills/create-task/) creates it stand-alone unless the human names a parent feature, and a task is never a parent. A stand-alone task may reference a related feature or another task, and it is not a child of that issue.
    4. A bug is a stand-alone defect and is never split. It may reference a related feature or task, and it is never a child of that issue. The tree is only a feature and its child tasks.
-3. [plan-implementation](skills/plan-implementation/) writes one root `PLAN.md` for a task or a bug. Each step lists the test files for that change. A feature is refused until [create-tasks](skills/create-tasks/) has divided it.
+3. [plan-implementation](skills/plan-implementation/) writes one root `PLAN.md` for a task or a bug. Give an issue number, or invoke the skill with no other text on a branch named `<number>-<description>` when that issue exists. Each step lists the test files for that change. A feature is refused until [create-tasks](skills/create-tasks/) has divided it.
 4. [implement-next-step](skills/implement-next-step/) carries out the next incomplete step and asks the human to validate it. It marks the step complete only after the human says it is complete. The human commits. The skill does not commit and does not open the pull request. When the human says `tests only` or `tests-only`, the skill writes that step’s tests and leaves production code unchanged.
 5. [create-pull-request](skills/create-pull-request/) opens the pull request. The title and body come from the change. A branch named for a GitHub issue associates the pull request with that issue.
 6. [review-pull-request](skills/review-pull-request/) writes `REVIEW.md` and does not post on the pull request.
@@ -36,7 +36,7 @@ Invoke a skill with **`/skill-name`** in Grok Build or Claude Code. **`create-ta
 | [create-tasks](skills/create-tasks/) | Divide a feature into leaf child tasks (`/create-tasks #N`) |
 | [create-task](skills/create-task/) | File one task, stand-alone unless the human names a parent feature. A stand-alone task may reference a related feature or another task, and it is not a child of that issue |
 | [create-bug](skills/create-bug/) | File a stand-alone bug. It may reference a related feature or task, and it is never a child of that issue |
-| [plan-implementation](skills/plan-implementation/) | Write one root `PLAN.md` for a task or a bug |
+| [plan-implementation](skills/plan-implementation/) | Write one root `PLAN.md` for a task or a bug. Give an issue number, or invoke it with no other text on a branch named `<number>-<description>` when that issue exists |
 | [implement-next-step](skills/implement-next-step/) | Implement the next incomplete step, including `tests only`, and mark it complete after the human validates it |
 | [create-pull-request](skills/create-pull-request/) | Open a pull request from the branch change. Associate it when the branch names an issue |
 | [review-pull-request](skills/review-pull-request/) | Write `REVIEW.md` only. Do not post on the pull request |
@@ -83,6 +83,12 @@ On mobile Safari, the checkout button stays disabled after autofill until the pa
 
 ```text
 /plan-implementation 441
+```
+
+On branch `441-reset-the-warp-core`, when issue 441 exists:
+
+```text
+/plan-implementation
 ```
 
 ### [implement-next-step](skills/implement-next-step/)

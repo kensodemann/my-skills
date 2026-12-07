@@ -3,8 +3,9 @@ name: plan-implementation
 description: >-
   Write PLAN.md at the repository root for a task or a bug. The plan breaks
   that issue into implementation steps. Use when the user gives an issue
-  number and asks for that plan. A feature is refused until it is broken
-  into tasks. Does not implement steps or mark them complete.
+  number and asks for that plan, or invokes this skill with no other text
+  on a branch named `<number>-<description>`. A feature is refused until it
+  is broken into tasks. Does not implement steps or mark them complete.
   implement-next-step does that.
 ---
 
@@ -16,7 +17,17 @@ This skill writes the only `PLAN.md` for a change, at the repository root. Each 
 
 Not **create-tasks** (GitHub child tasks under a feature).
 
-The user passes a GitHub issue number. The current repository owns that issue.
+## Issue number
+
+The current repository owns the issue. Use the first match.
+
+1. The user gives an issue number. Use that number.
+2. The request is only this skill, with no issue number and no other text, and the current branch matches `^[1-9][0-9]*-.+` (a positive integer, a hyphen, then a description). That integer is the candidate. Use it when the issue loads. When it does not, follow match 3.
+3. Otherwise, ask for the issue number and wait. Do not write `PLAN.md`.
+
+For match 1, or a match 2 candidate, load `gh issue view <number> --json title,body,state,url,comments,issueType`. If the user gave a number and `gh` cannot load it, stop and say so.
+
+A bare `/plan-implementation` on `73-reset-the-warp-core` is match 2 for issue #73.
 
 ## Prerequisite
 
@@ -64,6 +75,7 @@ If `lint` or `test` cannot be found, stop and ask. When the project uses non-sta
 
 Do not write `PLAN.md` until these are settled. Ask in chat, list every open choice together, and wait. Do not record an unanswered choice as a Decision.
 
+- The issue number is not resolved (**Issue number**, match 3).
 - The current branch matches none of the accepted names in Prerequisite, and the user has not confirmed it.
 - A step depends on a choice the issue does not settle (behavior, API, or which part of the code owns the change).
 - `PLAN.md` already exists.
@@ -74,7 +86,7 @@ After the user answers, those choices are settled. Then write the plan.
 ## Workflow
 
 1. Read the current branch. If it is `main`, stop.
-2. Load the issue: `gh issue view <number> --json title,body,state,url,comments,issueType`.
+2. Resolve the issue per **Issue number**.
 3. If the branch is not `feature/` plus the title slug or wording close to the title, and not `<issue-number>-<title-slug>`, ask whether it is the correct feature branch and wait.
 4. Classify `issueType.name`.
    - `Feature`: stop. Tell the human to break it into tasks first. Do not write `PLAN.md`.
