@@ -41,7 +41,7 @@ Invoke a skill with **`/skill-name`** in Grok Build or Claude Code. **`create-ta
 | [create-pull-request](skills/create-pull-request/) | Open a pull request from the branch change. Associate it when the branch names an issue |
 | [review-pull-request](skills/review-pull-request/) | Write `REVIEW.md` only. Do not post on the pull request |
 | [merge-pull-request](skills/merge-pull-request/) | Rebase, or squash with the first commit's message when the branch has more than one commit and any subject starts with `WIP - `. Remove root `PLAN.md` and `REVIEW.md` when they exist, then update `main` and delete the branch |
-| [create-tests](skills/create-tests/) | Tests for behavior already in the codebase. |
+| [create-tests](skills/create-tests/) | Unit tests for behavior already in the codebase. Detects Vitest, Flutter, or another TDD-style unit runner such as Jasmine, and loads only that guide. |
 | [update-deps](skills/update-deps/) | Patch and minor npm/pnpm updates. Leaves major upgrades unapplied and writes `update-report.md`. |
 | [git-commit](skills/git-commit/) | Commit the current changes with a message based on those changes, and push after a successful commit. On `main`, confirm whether to commit there or create a branch first |
 
