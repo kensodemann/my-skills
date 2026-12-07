@@ -1,5 +1,11 @@
 # Changelog
 
+## [3.2.0]
+
+- Document Grok Build install from GitHub, with Claude Code beside it, and point manual copies at Grok Build skill paths.
+- `plan-implementation` uses the issue number from a branch named `<number>-<description>` when the skill is invoked with no other text and that issue exists.
+- `create-tests` covers Vitest, Flutter, and other TDD-style unit runners such as Jasmine, Jest, and Mocha, and follows only the matching guide.
+
 ## [3.1.1]
 
 - Keep release steps in a repo-local skill so they are not shipped in the plugin zip.
