@@ -1,5 +1,11 @@
 # Changelog
 
+## [3.2.1]
+
+- `plan-implementation` commits root `PLAN.md` after writing it, with a subject that names the plan's main goal, and pushes.
+- `review-pull-request` commits `REVIEW.md` with the subject `WIP - review pull request` and pushes. It still does not post on the pull request.
+- Document those commits in the README loop.
+
 ## [3.2.0]
 
 - Document Grok Build install from GitHub, with Claude Code beside it, and point manual copies at Grok Build skill paths.
