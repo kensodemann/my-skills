@@ -6,12 +6,12 @@ description: >-
   number and asks for that plan, or invokes this skill with no other text
   on a branch named `<number>-<description>`. A feature is refused until it
   is broken into tasks. Does not implement steps or mark them complete.
-  implement-next-step does that.
+  Commits root PLAN.md after writing it. implement-next-step implements the steps.
 ---
 
 # Plan implementation
 
-**Scope:** Write **`PLAN.md` at the repository root** only. Do not implement a step, edit application or test code, commit, or set Status to complete.
+**Scope:** Write **`PLAN.md` at the repository root** only. Do not implement a step, edit application or test code, or set Status to complete. After the file is written, commit it per **Commit the plan**.
 
 This skill writes the only `PLAN.md` for a change, at the repository root. Each step lists the test files for the change it makes. There is no `PLAN.md` beside a spec.
 
@@ -96,7 +96,30 @@ After the user answers, those choices are settled. Then write the plan.
 6. The step lists the test files for the change it makes and states what they assert. Do not require a failing test before production code. Do not add a new test suite when that area has none and the issue does not ask for tests. Do not write a second `PLAN.md`.
 7. Resolve the commit gate (`lint`, `test`, and `build` when available) per **Commit gate commands**. Those commands must succeed with no warning or error.
 8. Write root `PLAN.md` with the sections below.
-9. Tell the user to review and edit the plan. **implement-next-step** implements the next incomplete step and marks it complete only after the user validates it.
+9. Commit it per **Commit the plan**. If that commit does not happen, stop after reporting why.
+10. Tell the user to review and edit the plan. This commit already includes `PLAN.md`, so a later edit of the plan has to be committed before the next step can start. **implement-next-step** implements the next incomplete step and marks it complete only after the user validates it.
+
+## Commit the plan
+
+After root `PLAN.md` is written, commit that file.
+
+If any path other than `PLAN.md` is already staged, stop, name those paths, and do not commit.
+
+The subject names the main goal of the plan just written. It is a lowercase imperative, with no period, no `WIP -` prefix, and no list of the fields or files inside that goal. A plan whose goal is a profile editor where the user sets their name, phone number, and email uses `create the profile editor`. Use that subject whether or not the branch already has commits. The message is that subject line only.
+
+Do not apply **git-commit** **Which message**, and do not replace this subject from the diff.
+
+Stage only root `PLAN.md`, then commit that subject:
+
+```bash
+git add -- PLAN.md
+git commit -m "$(cat <<'EOF'
+<subject>
+EOF
+)"
+```
+
+Follow **git-commit** **Commit** for a rejected hook and the push. Keep this subject if a hook rejects the commit and a new commit is created. Because `PLAN.md` is staged, the commit includes that file and leaves every other unstaged or untracked path out. Report the branch, the commit subject, and the push result.
 
 ## PLAN.md sections
 

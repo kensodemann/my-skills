@@ -2,8 +2,8 @@
 name: review-pull-request
 description: >-
   Review GitHub pull requests and write structured feedback to REVIEW.md (not
-  on the PR). Use when reviewing a PR, writing PR feedback, or doing code review
-  on a diff or pull request.
+  on the PR). Commits that file. Use when reviewing a PR, writing PR feedback,
+  or doing code review on a diff or pull request.
 ---
 
 # Review Pull Request
@@ -14,7 +14,30 @@ Review the **resulting diff**, not intermediate commit history.
 
 - **Do not** post review comments on the pull request (no GitHub review threads, inline comments, or `gh pr review` that publishes to the PR).
 - Write the full review to a file named **`REVIEW.md`**. Place the file in the workspace root unless the user specifies another path.
-- In the agent chat, **only** echo the review summary (see below) and tell the user to open the generated file for details. Do not paste individual findings into the chat.
+- Commit that file per **Commit the review**.
+- In the agent chat, **only** echo the review summary (see below) and tell the user to open the generated file for details. When the commit finishes, add the report from **Commit the review**. Do not paste individual findings into the chat.
+
+## Commit the review
+
+After the review file is written, commit that file. The default path is root `REVIEW.md`. When the user gave another path, commit that path.
+
+The subject is `WIP - review pull request`. Do not derive it from the findings or the diff. The message is that subject line only. Do not apply **git-commit** **Which message**.
+
+If any path other than the review file is already staged, stop, name those paths, and do not commit.
+
+If the current branch is `main`, show that subject and ask the question in **git-commit** **On main**. Wait. If the user wants a new branch, create the confirmed branch as **On main** describes, and stop there. Do not choose a new message. The commit is the one below, with this subject, on `main` or on that new branch. Do not commit while following **On main**.
+
+Stage only the review file, then commit that subject:
+
+```bash
+git add -- <path>
+git commit -m "$(cat <<'EOF'
+WIP - review pull request
+EOF
+)"
+```
+
+Follow **git-commit** **Commit** for a rejected hook and the push. Keep this subject if a hook rejects the commit and a new commit is created. Because the review file is staged, the commit includes that file and leaves every other unstaged or untracked path out. Report the branch, the commit subject, and the push result.
 
 ## Report structure
 
