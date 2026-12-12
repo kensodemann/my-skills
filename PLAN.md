@@ -44,7 +44,7 @@ This repository has no `lint`, `test`, or `build` command. This plan has no comm
 
 **Status:**
 
-**Choice:** unsettled. Set this to A or B before implementation.
+**Choice:** B
 
 - A. When the human asks to create the issue immediately, skip the approval wait and create the draft just written.
 - B. Always show the draft and wait for approval. "Create it immediately" does not skip that wait.
@@ -76,7 +76,7 @@ Rewrite that step in all three files so only the behavior named in **Choice** re
 
 **Status:**
 
-**Choice:** unsettled. Set this to A or B before implementation.
+**Choice:** B
 
 - A. Only a branch named `<issue-number>-<title-slug>` is "named for" that issue. A `feature/` branch is not, including `feature/reset-the-warp-core`. The first commit uses the issue intent only on that exact name.
 - B. A branch is "named for" an issue when its name refers to that issue, including the `feature/<title-slug>` form. The first commit on those branches uses the issue intent.
@@ -103,7 +103,7 @@ Rewrite the description, item 3, and **Associated branch** so they share the def
 
 **Status:**
 
-**Choice:** unsettled. Set this to A or B before implementation.
+**Choice:** A
 
 - A. When the human explicitly asks to amend, amend, including a commit a hook just rejected.
 - B. A commit a hook rejected is never amended. Fix the failure and create a new commit. An explicit amend request does not cover that rejected commit.
@@ -130,7 +130,7 @@ Rewrite both so only the behavior named in **Choice** remains. Leave the rest of
 
 **Status:**
 
-**Choice:** unsettled. Set this to A or B before implementation.
+**Choice:** A
 
 - A. The handoff covers only a rejected hook and the push. Staging stays "only root `PLAN.md`." The message stays that subject line only. A rejected hook still keeps this subject and creates a new commit rather than amending.
 - B. The whole **git-commit** **Commit** section applies after the handoff, including its message body and its rule that an empty index means stage every current change.
@@ -164,7 +164,7 @@ Rewrite **Commit the plan** so only the behavior named in **Choice** remains. Ke
 
 **Status:**
 
-**Choice:** unsettled. Set this to A or B before implementation.
+**Choice:** B
 
 - A. The human commits each implementation step. The agent does not. The step footer means the gate is clean for that human commit. This plan's own "no commit gate" note stays a session waiver, not a second reading.
 - B. The agent git-commits each implementation step after the gate succeeds. The sentence "the human commits" is removed or rewritten so it no longer says the human commits the step.
@@ -195,7 +195,7 @@ Rewrite the blurb and the template line so only the actor named in **Choice** re
 
 **Status:**
 
-**Choice:** unsettled. Set this to A or B before implementation.
+**Choice:** A
 
 - A. On `main`, ask the **On main** question and wait. Do not commit in that turn. If the human wants a new branch, create the confirmed branch and stop without committing. A later request performs the commit.
 - B. After the human answers, commit immediately with subject `WIP - review pull request`. Commit on `main` when they said to commit there. Commit on the new branch when they asked for one. "Stop there" only forbids inventing a new message. "Do not commit while following **On main**" only forbids committing before they answer.
@@ -225,7 +225,7 @@ Rewrite the paragraph so only the sequence named in **Choice** remains. Keep the
 
 **Status:**
 
-**Choice:** unsettled. Set this to A or B before implementation.
+**Choice:** A
 
 - A. The handoff covers only a rejected hook and the push. Staging stays "only the review file." The message stays the subject line `WIP - review pull request`. A rejected hook keeps that subject and creates a new commit rather than amending.
 - B. The whole **git-commit** **Commit** section applies, including its message body and its rule that an empty index means stage every current change.
@@ -252,7 +252,7 @@ Rewrite the handoff so only the behavior named in **Choice** remains. Leave the 
 
 **Status:**
 
-**Choice:** unsettled. Set this to A or B before implementation.
+**Choice:** B
 
 - A. A **Documentation** link is always a URL from `references/best-practices.md`. The skill no longer allows links elsewhere.
 - B. A **Documentation** link may leave that file when the human asked for another source or the topic is not covered there. The reference file allows those same exceptions.
@@ -280,7 +280,7 @@ Rewrite both so only the policy named in **Choice** remains. Keep the rule that 
 
 **Status:**
 
-**Choice:** unsettled. Set this to A or B before implementation.
+**Choice:** A
 
 - A. One commit is a rebase, even when its subject starts with `WIP - `. Squash only when there is more than one commit and at least one subject starts with `WIP - `. A WIP mention in a body does not count.
 - B. Squash whenever any commit subject counts as WIP, including a history of one WIP commit. Remove "One WIP commit is a rebase."
@@ -309,7 +309,7 @@ Rewrite the description and **Strategy** so only the rule named in **Choice** re
 
 **Status:**
 
-**Choice:** unsettled. Set this to A or B before implementation.
+**Choice:** B
 
 - A. `git pull` after switching to `main` is allowed. The ban on merge commits forbids `git merge` and `gh pr merge --merge`. It does not forbid `git pull`.
 - B. `git pull` can create a merge commit, so it is not allowed. Update `main` with a fast-forward-only pull. The ban on merge commits stays in force for that update.
@@ -336,7 +336,7 @@ Rewrite those two places so only the behavior named in **Choice** remains. Leave
 
 **Status:**
 
-**Choice:** unsettled. Set this to A or B before implementation.
+**Choice:** B
 
 - A. Classify from the installed version recorded in the lockfile. "Currently specified version" means that installed version. Do not classify from the lower bound of a range. `wanted` stays unused as a target when a newer same-major version exists.
 - B. Classify from the version written in the manifest specifier, including the number inside `^` or `~`. The installed version is the rollback target, not the classification base.
@@ -365,7 +365,7 @@ Rewrite those passages so only the base named in **Choice** remains. Keep major 
 
 **Status:**
 
-**Choice:** unsettled. Set this to A or B before implementation.
+**Choice:** A
 
 - A. Neighboring tests win. Use one inner `describe` or `group` per exported function only when the file has no hierarchy to extend.
 - B. Always use one inner `describe` or `group` per exported function or interactive unit, even when neighboring tests in that file are flat.
@@ -398,7 +398,7 @@ Rewrite the structure section in all three files so only the rule named in **Cho
 
 **Status:**
 
-**Choice:** unsettled. Set this to A or B before implementation.
+**Choice:** A
 
 - A. On the tests-only path, a test failure caused by behavior that is not in the tree does not block **Mark complete**. Other gate failures still block it.
 - B. **Mark complete** refuses a failing gate command, including that expected test failure. The step stays incomplete until the tests pass.
