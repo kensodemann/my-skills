@@ -23,23 +23,45 @@ The current repository owns the issue. Use the first match.
 
 1. The user gives an issue number. Use that number.
 2. The request is only this skill, with no issue number and no other text, and the current branch matches `^[1-9][0-9]*-.+` (a positive integer, a hyphen, then a description). That integer is the candidate. Use it when the issue loads. When it does not, follow match 3.
-3. Otherwise, ask for the issue number and wait. Do not write `PLAN.md`.
+3. Otherwise, ask for the issue number and wait. Do not write `PLAN.md`. When the current branch is `main`, skip this ask. **Prerequisite** stops when no issue number was given.
 
-For match 1, or a match 2 candidate, load `gh issue view <number> --json title,body,state,url,comments,issueType`. If the user gave a number and `gh` cannot load it, stop and say so.
+For match 1, or a match 2 candidate, load `gh issue view <number> --json title,body,state,url,comments,issueType`. If the user gave a number and `gh` cannot load it, stop and say so. Do not write `PLAN.md`. When the current branch is `main`, **Prerequisite** brings `main` up to date before this load, and a failed load means do not run `gh issue develop`.
 
 A bare `/plan-implementation` on `73-reset-the-warp-core` is match 2 for issue #73.
 
 ## Prerequisite
 
-The work must be on a feature branch, not `main`. Read the current branch with `git branch --show-current`.
+`PLAN.md` is written on a feature branch. Read the current branch with `git branch --show-current`.
+
+If the branch is `main` and the user did not give an issue number, stop. Do not write `PLAN.md` and do not ask to continue on `main`.
+
+If the branch is `main` and the user gave an issue number, leave `main` before writing `PLAN.md`:
+
+1. Bring `main` up to date. Fast-forward it when it is behind `origin/main`.
+
+```bash
+git pull --ff-only origin main
+```
+
+If that pull fails, stop and say so. Do not write `PLAN.md`.
+
+2. Load the issue per **Issue number**. If `gh` cannot load it, that section already stopped. Do not run `gh issue develop`.
+
+3. Create the branch for that issue and check it out:
+
+```bash
+gh issue develop <number> --checkout
+```
+
+For an existing issue #73, that command is `gh issue develop 73 --checkout`. If the command fails, stop and say so. Do not write `PLAN.md`.
+
+After checkout, compare the current branch to the accepted names below.
 
 Accepted branch names, compared to the issue number and title. Slug the title in lowercase with spaces turned into hyphens. Issue #73, "Reset the warp core", accepts:
 
 - `feature/reset-the-warp-core`
 - `feature/` plus other wording close to that title
 - `73-reset-the-warp-core`
-
-If the branch is `main`, stop. Do not write `PLAN.md` and do not ask to continue on `main`.
 
 If the branch matches none of those, ask whether this branch is the correct feature branch and wait. Do not write `PLAN.md` until the user confirms.
 
@@ -75,7 +97,7 @@ If `lint` or `test` cannot be found, stop and ask. When the project uses non-sta
 
 Do not write `PLAN.md` until these are settled. Ask in chat, list every open choice together, and wait. Do not record an unanswered choice as a Decision.
 
-- The issue number is not resolved (**Issue number**, match 3).
+- The issue number is not resolved (**Issue number**, match 3). On `main`, do not ask; **Prerequisite** stops when no issue number was given.
 - The current branch matches none of the accepted names in Prerequisite, and the user has not confirmed it.
 - A step depends on a choice the issue does not settle (behavior, API, or which part of the code owns the change).
 - `PLAN.md` already exists.
@@ -85,19 +107,21 @@ After the user answers, those choices are settled. Then write the plan.
 
 ## Workflow
 
-1. Read the current branch. If it is `main`, stop.
-2. Resolve the issue per **Issue number**.
-3. If the branch is not `feature/` plus the title slug or wording close to the title, and not `<issue-number>-<title-slug>`, ask whether it is the correct feature branch and wait.
-4. Classify `issueType.name`.
+1. Read the current branch with `git branch --show-current`. If it is `main` and the user did not give an issue number, stop per **Prerequisite**.
+2. If it is `main` and the user gave an issue number, bring `main` up to date per **Prerequisite**. If the pull fails, stop.
+3. Resolve the issue per **Issue number**.
+4. If the branch is still `main`, run `gh issue develop <number> --checkout` per **Prerequisite**. If that command fails, stop.
+5. If the branch is not `feature/` plus the title slug or wording close to the title, and not `<issue-number>-<title-slug>`, ask whether it is the correct feature branch and wait.
+6. Classify `issueType.name`.
    - `Feature`: stop. Tell the human to break it into tasks first. Do not write `PLAN.md`.
    - `Task` or `Bug`: continue. A task is one unit of work, stand-alone or a child of a feature, and is never a parent. Write root `PLAN.md` in this request. Do not stop to propose splitting the issue into child issues. Do not refuse it for being large. Do not read sub-issues.
    - `issueType` null, or any other name: name what was found and wait. Do not write `PLAN.md`.
-5. Read the code the issue touches. Name real files only. State current behavior from that code.
-6. The step lists the test files for the change it makes and states what they assert. Do not require a failing test before production code. Do not add a new test suite when that area has none and the issue does not ask for tests. Do not write a second `PLAN.md`.
-7. Resolve the commit gate (`lint`, `test`, and `build` when available) per **Commit gate commands**. Those commands must succeed with no warning or error.
-8. Write root `PLAN.md` with the sections below.
-9. Commit it per **Commit the plan**. If that commit does not happen, stop after reporting why.
-10. Tell the user to review and edit the plan. This commit already includes `PLAN.md`, so a later edit of the plan has to be committed before the next step can start. **implement-next-step** implements the next incomplete step and marks it complete only after the user validates it.
+7. Read the code the issue touches. Name real files only. State current behavior from that code.
+8. The step lists the test files for the change it makes and states what they assert. Do not require a failing test before production code. Do not add a new test suite when that area has none and the issue does not ask for tests. Do not write a second `PLAN.md`.
+9. Resolve the commit gate (`lint`, `test`, and `build` when available) per **Commit gate commands**. Those commands must succeed with no warning or error.
+10. Write root `PLAN.md` with the sections below.
+11. Commit it per **Commit the plan**. If that commit does not happen, stop after reporting why.
+12. Tell the user to review and edit the plan. This commit already includes `PLAN.md`, so a later edit of the plan has to be committed before the next step can start. **implement-next-step** implements the next incomplete step and marks it complete only after the user validates it.
 
 ## Commit the plan
 
