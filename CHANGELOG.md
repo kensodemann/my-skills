@@ -1,5 +1,9 @@
 # Changelog
 
+## [3.2.2]
+
+- `plan-implementation` on `main` with an issue number brings `main` up to date, confirms the issue, and checks out a branch with `gh issue develop` before writing `PLAN.md`.
+
 ## [3.2.1]
 
 - `plan-implementation` commits root `PLAN.md` after writing it, with a subject that names the plan's main goal, and pushes.
