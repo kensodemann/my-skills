@@ -165,7 +165,7 @@ If acceptance depends on specific observable values or wording, add a short cont
 | ----- | ---------- | ------ | ----------------------- |
 | 1     | [STEP-001] |        | `path/a`, then `path/b` |
 
-**Commit gate** — the human commits. A spot-check does not replace the gate. Record the repository's commands (omit `<build>` when the project does not have a build command, and omit `<test>` when `make check` already runs the `test` target):
+**Commit gate** — the agent commits each implementation step after the gate succeeds. A spot-check does not replace the gate. Record the repository's commands (omit `<build>` when the project does not have a build command, and omit `<test>` when `make check` already runs the `test` target):
 
 ```bash
 <build>
@@ -173,7 +173,7 @@ If acceptance depends on specific observable values or wording, add a short cont
 <lint>
 ```
 
-State that every commit-gate command must succeed with no warning or error before that commit.
+State that every commit-gate command must succeed with no warning or error before the agent commits that step.
 
 **Each step** uses this shape. The same `[STEP-###]` label appears in the table and the heading.
 
@@ -200,7 +200,7 @@ State that every commit-gate command must succeed with no warning or error befor
 
 **Done when:** <acceptance criteria hold, and the commit-gate commands succeed with no warning or error.>
 
-**Commit:** the commit-gate commands succeed with no warning or error.
+**Commit:** the agent commits after the commit-gate commands succeed with no warning or error.
 ```
 
 Omit **Spot-check** when the repository has no narrower test command for that step.
