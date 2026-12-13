@@ -1,5 +1,10 @@
 # Changelog
 
+## [3.3.0]
+
+- Resolve dual readings across skills so each instruction has one clear behavior for issue create approval, associated branches, amend after hooks, plan and review commit handoffs, merge WIP and pull rules, dependency classification, test nesting, and tests-only mark-complete.
+- Bump release workflow actions to v7 and Node 26.
+
 ## [3.2.2]
 
 - `plan-implementation` on `main` with an issue number brings `main` up to date, confirms the issue, and checks out a branch with `gh issue develop` before writing `PLAN.md`.
