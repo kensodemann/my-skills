@@ -27,7 +27,7 @@ Agents that follow one skill sometimes treat a second passage in that same skill
 | 3     | [STEP-003] | complete | `skills/git-commit/SKILL.md` |
 | 4     | [STEP-004] | complete | `skills/plan-implementation/SKILL.md` |
 | 5     | [STEP-005] | complete | `skills/plan-implementation/SKILL.md` |
-| 6     | [STEP-006] |        | `skills/review-pull-request/SKILL.md` |
+| 6     | [STEP-006] | complete | `skills/review-pull-request/SKILL.md` |
 | 7     | [STEP-007] |        | `skills/review-pull-request/SKILL.md` |
 | 8     | [STEP-008] |        | `skills/review-pull-request/SKILL.md`, then `skills/review-pull-request/references/best-practices.md` |
 | 9     | [STEP-009] |        | `skills/merge-pull-request/SKILL.md` |
@@ -193,7 +193,7 @@ Rewrite the blurb and the template line so only the actor named in **Choice** re
 
 ## [STEP-006] Settle review commits that start on main
 
-**Status:**
+**Status:** complete
 
 **Choice:** A
 

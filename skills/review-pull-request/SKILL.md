@@ -25,7 +25,7 @@ The subject is `WIP - review pull request`. Do not derive it from the findings o
 
 If any path other than the review file is already staged, stop, name those paths, and do not commit.
 
-If the current branch is `main`, show that subject and ask the question in **git-commit** **On main**. Wait. If the user wants a new branch, create the confirmed branch as **On main** describes, and stop there. Do not choose a new message. The commit is the one below, with this subject, on `main` or on that new branch. Do not commit while following **On main**.
+If the current branch is `main`, show the subject `WIP - review pull request` and ask the question in **git-commit** **On main**. Wait. Do not commit in that turn. If the user wants a new branch, create the confirmed branch as **On main** describes, and stop without committing. A later request performs the commit with that subject, on `main` or on that new branch.
 
 Stage only the review file, then commit that subject:
 
