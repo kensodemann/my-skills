@@ -3,7 +3,7 @@ name: git-commit
 description: >-
   Commit the current changes, choose the message from the branch, and push
   after a successful commit. On main, confirm whether to commit there or
-  create a branch first. On a branch named for a GitHub issue, the first
+  create a branch first. On a branch associated with a GitHub issue, the first
   commit follows the issue intent; later commits on any non-main branch are
   WIP. Use when the user asks to commit, create a commit, or write the commit
   message for the current changes.
@@ -57,13 +57,13 @@ Do not list files. Follow **Message** for every commit. Do not copy `git log` wh
 
 ## Associated branch
 
-A branch is associated with a GitHub issue only when its name is `<issue-number>-<title-slug>`.
+A branch is associated with a GitHub issue when its name refers to that issue. Slug the title in lowercase with spaces turned into hyphens. Issue #73, "Reset the warp core", accepts:
 
-Slug the title in lowercase with spaces turned into hyphens. Issue #73, "Reset the warp core", accepts: `73-reset-the-warp-core`
+- `73-reset-the-warp-core`
+- `feature/reset-the-warp-core`
+- `feature/` plus other wording close to that title
 
-When the count is 0 and the branch matches `^[0-9]+-.+`, load `gh issue view <number> --json number,title,body`. Build `<number>-<slug>` from that title. The branch is associated only when `git branch --show-current` equals that string. If `gh` cannot load the issue, or the slug differs, the branch is not associated.
-
-`feature/reset-the-warp-core` is not associated. Only the `<issue-number>-<title-slug>` form is.
+When the count is 0, resolve the issue from the branch name. If the branch matches `^[0-9]+-.+`, load `gh issue view <number> --json number,title,body` with that leading number. If the branch starts with `feature/`, find the issue whose title matches the slug (or close wording) after `feature/`, then load it the same way. The branch is associated when the current name is an accepted form for that issue. If `gh` cannot load the issue, or the name does not match, the branch is not associated.
 
 ## On main
 
