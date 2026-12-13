@@ -34,7 +34,7 @@ Agents that follow one skill sometimes treat a second passage in that same skill
 | 10    | [STEP-010] | complete | `skills/merge-pull-request/SKILL.md` |
 | 11    | [STEP-011] | complete | `skills/update-deps/SKILL.md` |
 | 12    | [STEP-012] | complete | `skills/create-tests/references/tdd-unit.md`, then `skills/create-tests/references/vitest.md`, then `skills/create-tests/references/flutter.md` |
-| 13    | [STEP-013] |        | `skills/implement-next-step/SKILL.md` |
+| 13    | [STEP-013] | complete | `skills/implement-next-step/SKILL.md` |
 
 ## Commit gate
 
@@ -396,7 +396,7 @@ Rewrite the structure section in all three files so only the rule named in **Cho
 
 ## [STEP-013] Settle a tests-only step whose tests fail on purpose
 
-**Status:**
+**Status:** complete
 
 **Choice:** A
 

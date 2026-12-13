@@ -51,7 +51,7 @@ The tests-only path runs instead of the normal path when the user says `tests on
 2. Edit only the test files that step names. A listed file is a test file when that step's **Files** entry or **Change** text describes it as a test. Leave every production file unchanged, including production files the step lists. If the step names no test file, stop and say so. Do not add a test path the step does not list.
 3. Write those tests from the step's **Change**, acceptance criteria, and any Decisions or contract text the step depends on. Leave **Out of scope** work undone.
 4. When the behavior those tests describe is not in the tree, leave the tests failing. Do not add or edit production code to make them pass. When that behavior is already in the tree, the tests are expected to pass. Fix a failure of that kind only in the test files.
-5. Run the step's **Spot-check** when it has one, then the commit-gate commands in `PLAN.md`. A test failure caused by missing behavior is the expected result: report it, and do not treat it as a prompt to edit production code. A gate command other than that expected test failure must succeed with no warning or error. Fix a failure inside the test files and run the commands again.
+5. Run the step's **Spot-check** when it has one, then the commit-gate commands in `PLAN.md`. A test failure caused by missing behavior is the expected result: report it, and do not treat it as a prompt to edit production code. That expected failure does not block a later **Mark complete**. A gate command other than that expected test failure must succeed with no warning or error. Fix a failure inside the test files and run the commands again.
 6. Ask the user to validate. Do not mark the step complete. Do not commit. Do not start the next step.
 
 On the tests-only path, a request for more work stays inside this step. More work still does not edit production code and still does not mark the step complete. Do not revert edits the user made.
@@ -60,6 +60,6 @@ On the tests-only path, a request for more work stays inside this step. More wor
 
 Mark the step only after the user explicitly says it is complete. Uncommitted changes from this step are expected. Do not apply the clean-tree stop.
 
-1. Run the commit-gate commands if they have not been run since the last change. If any command fails or warns, report that and do not mark the step. Wait for a fix or for more work.
+1. Run the commit-gate commands if they have not been run since the last change. If any command fails or warns, report that and do not mark the step, except a test failure caused by missing behavior on the tests-only path. That expected failure does not block **Mark complete**. Other gate failures still block it. Wait for a fix or for more work.
 2. Set Status to `complete` in the **File order** row and in that step's `**Status:**` line. Change nothing else in `PLAN.md`.
 3. Stop. Do not implement the next step. The human commits.
