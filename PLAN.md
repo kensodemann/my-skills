@@ -31,7 +31,7 @@ Agents that follow one skill sometimes treat a second passage in that same skill
 | 7     | [STEP-007] | complete | `skills/review-pull-request/SKILL.md` |
 | 8     | [STEP-008] | complete | `skills/review-pull-request/SKILL.md`, then `skills/review-pull-request/references/best-practices.md` |
 | 9     | [STEP-009] | complete | `skills/merge-pull-request/SKILL.md` |
-| 10    | [STEP-010] |        | `skills/merge-pull-request/SKILL.md` |
+| 10    | [STEP-010] | complete | `skills/merge-pull-request/SKILL.md` |
 | 11    | [STEP-011] |        | `skills/update-deps/SKILL.md` |
 | 12    | [STEP-012] |        | `skills/create-tests/references/tdd-unit.md`, then `skills/create-tests/references/vitest.md`, then `skills/create-tests/references/flutter.md` |
 | 13    | [STEP-013] |        | `skills/implement-next-step/SKILL.md` |
@@ -307,7 +307,7 @@ Rewrite the description and **Strategy** so only the rule named in **Choice** re
 
 ## [STEP-010] Settle git pull after the merge
 
-**Status:**
+**Status:** complete
 
 **Choice:** B
 

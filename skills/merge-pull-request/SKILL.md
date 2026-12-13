@@ -5,14 +5,14 @@ description: >-
   Squash when there is more than one commit and at least one subject starts
   with `WIP - `. One commit is a rebase, even when that subject starts with
   `WIP - `. Use the first commit's message. Remove root PLAN.md and REVIEW.md
-  before merging when they exist. Then switch to main, pull, and delete the
-  pull request's local and remote branches. Use when the user asks to merge
-  a pull request.
+  before merging when they exist. Then switch to main, update it with a
+  fast-forward-only pull, and delete the pull request's local and remote
+  branches. Use when the user asks to merge a pull request.
 ---
 
 # Merge pull request
 
-Merge one open pull request on GitHub. Never create a merge commit. Do not pass `--merge`. Do not use `git merge`. Do not update git config. Do not skip hooks. Do not force-push, except the force-push in **Remove plan and review**.
+Merge one open pull request on GitHub. Never create a merge commit. Do not pass `--merge`. Do not use `git merge`. Do not run `git pull` without `--ff-only`. Do not update git config. Do not skip hooks. Do not force-push, except the force-push in **Remove plan and review**.
 
 The pull request is the one the user names. When they do not name one, use the pull request for the current branch.
 
@@ -119,11 +119,11 @@ Omit the trailer block when there is nothing to add. If rebase or squash fails, 
 
 ## After the merge
 
-Switch to `main`, pull, and remove the pull request branch locally and on the remote:
+Switch to `main`, update it with a fast-forward-only pull, and remove the pull request branch locally and on the remote:
 
 ```bash
 git checkout main
-git pull
+git pull --ff-only
 git branch -D <headRefName>
 git push origin --delete <headRefName>
 ```
