@@ -22,7 +22,7 @@ Agents that follow one skill sometimes treat a second passage in that same skill
 
 | Order | Step       | Status | Files |
 | ----- | ---------- | ------ | ----- |
-| 1     | [STEP-001] |        | `skills/create-bug/SKILL.md`, then `skills/create-feature/SKILL.md`, then `skills/create-task/SKILL.md` |
+| 1     | [STEP-001] | complete | `skills/create-bug/SKILL.md`, then `skills/create-feature/SKILL.md`, then `skills/create-task/SKILL.md` |
 | 2     | [STEP-002] |        | `skills/git-commit/SKILL.md` |
 | 3     | [STEP-003] |        | `skills/git-commit/SKILL.md` |
 | 4     | [STEP-004] |        | `skills/plan-implementation/SKILL.md` |
@@ -42,7 +42,7 @@ This repository has no `lint`, `test`, or `build` command. This plan has no comm
 
 ## [STEP-001] Settle immediate issue creation
 
-**Status:**
+**Status:** complete
 
 **Choice:** B
 
