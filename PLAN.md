@@ -26,7 +26,7 @@ Agents that follow one skill sometimes treat a second passage in that same skill
 | 2     | [STEP-002] | complete | `skills/git-commit/SKILL.md` |
 | 3     | [STEP-003] | complete | `skills/git-commit/SKILL.md` |
 | 4     | [STEP-004] | complete | `skills/plan-implementation/SKILL.md` |
-| 5     | [STEP-005] |        | `skills/plan-implementation/SKILL.md` |
+| 5     | [STEP-005] | complete | `skills/plan-implementation/SKILL.md` |
 | 6     | [STEP-006] |        | `skills/review-pull-request/SKILL.md` |
 | 7     | [STEP-007] |        | `skills/review-pull-request/SKILL.md` |
 | 8     | [STEP-008] |        | `skills/review-pull-request/SKILL.md`, then `skills/review-pull-request/references/best-practices.md` |
@@ -162,7 +162,7 @@ Rewrite **Commit the plan** so only the behavior named in **Choice** remains. Ke
 
 ## [STEP-005] Say who commits a plan step
 
-**Status:**
+**Status:** complete
 
 **Choice:** B
 
