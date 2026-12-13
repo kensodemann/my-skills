@@ -109,7 +109,7 @@ Prioritize feedback in these areas when relevant to the change:
 
 ## Documentation links
 
-When a finding needs external justification, add **Documentation:** with one or more links from [references/best-practices.md](references/best-practices.md). Use the sections that match the repository (TypeScript is common; add Vue, React, Angular, and/or Tailwind when those stacks apply). Do not link elsewhere unless the user asked or the topic is not covered in that file. Omit **Documentation** when the finding is clear from the diff alone.
+When a finding needs external justification, add **Documentation:** with one or more links. Prefer URLs from [references/best-practices.md](references/best-practices.md) that match the repository stack (TypeScript is common; add Vue, React, Angular, and/or Tailwind when those stacks apply). Link elsewhere when the user asked for another source or the topic is not covered in that file. Omit **Documentation** when the finding is clear from the diff alone.
 
 ## Comment format
 

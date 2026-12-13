@@ -1,6 +1,6 @@
 # Best-practices links for PR reviews
 
-Use only URLs from this file in the **Documentation** field when they match the change. Detect the repository stack from `package.json`, lockfiles, and config (a repo may use several sections, e.g. TypeScript + Vue + Tailwind).
+Prefer URLs from this file in the **Documentation** field when they match the change. Link elsewhere when the user asked for another source or the topic is not covered here. Detect the repository stack from `package.json`, lockfiles, and config (a repo may use several sections, e.g. TypeScript + Vue + Tailwind).
 
 ## Cross-cutting
 

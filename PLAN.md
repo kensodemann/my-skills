@@ -29,7 +29,7 @@ Agents that follow one skill sometimes treat a second passage in that same skill
 | 5     | [STEP-005] | complete | `skills/plan-implementation/SKILL.md` |
 | 6     | [STEP-006] | complete | `skills/review-pull-request/SKILL.md` |
 | 7     | [STEP-007] | complete | `skills/review-pull-request/SKILL.md` |
-| 8     | [STEP-008] |        | `skills/review-pull-request/SKILL.md`, then `skills/review-pull-request/references/best-practices.md` |
+| 8     | [STEP-008] | complete | `skills/review-pull-request/SKILL.md`, then `skills/review-pull-request/references/best-practices.md` |
 | 9     | [STEP-009] |        | `skills/merge-pull-request/SKILL.md` |
 | 10    | [STEP-010] |        | `skills/merge-pull-request/SKILL.md` |
 | 11    | [STEP-011] |        | `skills/update-deps/SKILL.md` |
@@ -250,7 +250,7 @@ Rewrite the handoff so only the behavior named in **Choice** remains. Leave the 
 
 ## [STEP-008] Settle where review documentation links point
 
-**Status:**
+**Status:** complete
 
 **Choice:** B
 
