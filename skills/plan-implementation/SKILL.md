@@ -70,7 +70,7 @@ If the branch matches none of those, ask whether this branch is the correct feat
 - The size of the chunks for the task is determined by a logical breakdown of the bug or task
 - The chunk should be large enough to be a meaningful and self-contained change, but small enough for a human to quickly review, both within the PLAN.md and in the code
 - The chunks will be labeled as [STEP-###]
-- The working flow after the plan is generated is that a user will ask for a step to be implemented. After the step is implemented (AI), the human will review the change, potentially request changes or make the changes themselves, and eventually commit the change
+- The working flow after the plan is generated is that a user will ask for a step to be implemented. After the step is implemented and committed (AI), the human will review the change, potentially request changes or make the changes themselves, and decide when to commit any follow-up work (which may take several prompts)
 - As such, each step must pass the repository's commit gate (lint, test, and build when present) without warning or error at the end of the step
 - Do not generate any steps that do not make modifications (that is, no step that simply runs the regression tests, as that is done as part of the completion criteria of every step)
 - The human will ask for steps to be marked complete as they are implemented, so the "Status" in the step table is important
@@ -143,7 +143,7 @@ EOF
 )"
 ```
 
-Follow **git-commit** **Commit** for a rejected hook and the push. Keep this subject if a hook rejects the commit and a new commit is created. Because `PLAN.md` is staged, the commit includes that file and leaves every other unstaged or untracked path out. Report the branch, the commit subject, and the push result.
+Do not apply the rest of **git-commit** **Commit** (its staging rules and sample message body). Use only its rejected-hook and push paragraphs: if a hook rejects the commit, fix the failure and create a new commit with this same subject; do not amend. Then push as those paragraphs describe. Because `PLAN.md` is staged, the commit includes that file and leaves every other unstaged or untracked path out. Report the branch, the commit subject, and the push result.
 
 ## PLAN.md sections
 
@@ -165,7 +165,7 @@ If acceptance depends on specific observable values or wording, add a short cont
 | ----- | ---------- | ------ | ----------------------- |
 | 1     | [STEP-001] |        | `path/a`, then `path/b` |
 
-**Commit gate** — the human commits. A spot-check does not replace the gate. Record the repository's commands (omit `<build>` when the project does not have a build command, and omit `<test>` when `make check` already runs the `test` target):
+**Commit gate** — the agent commits each implementation step after the gate succeeds. A spot-check does not replace the gate. Record the repository's commands (omit `<build>` when the project does not have a build command, and omit `<test>` when `make check` already runs the `test` target):
 
 ```bash
 <build>
@@ -173,7 +173,7 @@ If acceptance depends on specific observable values or wording, add a short cont
 <lint>
 ```
 
-State that every commit-gate command must succeed with no warning or error before that commit.
+State that every commit-gate command must succeed with no warning or error before the agent commits that step.
 
 **Each step** uses this shape. The same `[STEP-###]` label appears in the table and the heading.
 
@@ -200,7 +200,7 @@ State that every commit-gate command must succeed with no warning or error befor
 
 **Done when:** <acceptance criteria hold, and the commit-gate commands succeed with no warning or error.>
 
-**Commit:** the commit-gate commands succeed with no warning or error.
+**Commit:** the agent commits after the commit-gate commands succeed with no warning or error.
 ```
 
 Omit **Spot-check** when the repository has no narrower test command for that step.

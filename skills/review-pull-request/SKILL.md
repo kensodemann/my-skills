@@ -25,7 +25,7 @@ The subject is `WIP - review pull request`. Do not derive it from the findings o
 
 If any path other than the review file is already staged, stop, name those paths, and do not commit.
 
-If the current branch is `main`, show that subject and ask the question in **git-commit** **On main**. Wait. If the user wants a new branch, create the confirmed branch as **On main** describes, and stop there. Do not choose a new message. The commit is the one below, with this subject, on `main` or on that new branch. Do not commit while following **On main**.
+If the current branch is `main`, show the subject `WIP - review pull request` and ask the question in **git-commit** **On main**. Wait. Do not commit in that turn. If the user wants a new branch, create the confirmed branch as **On main** describes, and stop without committing. A later request performs the commit with that subject, on `main` or on that new branch.
 
 Stage only the review file, then commit that subject:
 
@@ -37,7 +37,7 @@ EOF
 )"
 ```
 
-Follow **git-commit** **Commit** for a rejected hook and the push. Keep this subject if a hook rejects the commit and a new commit is created. Because the review file is staged, the commit includes that file and leaves every other unstaged or untracked path out. Report the branch, the commit subject, and the push result.
+Do not apply the rest of **git-commit** **Commit** (its staging rules and sample message body). Use only its rejected-hook and push paragraphs: if a hook rejects the commit, fix the failure and create a new commit with this same subject; do not amend. Then push as those paragraphs describe. Because the review file is staged, the commit includes that file and leaves every other unstaged or untracked path out. Report the branch, the commit subject, and the push result.
 
 ## Report structure
 
@@ -109,7 +109,7 @@ Prioritize feedback in these areas when relevant to the change:
 
 ## Documentation links
 
-When a finding needs external justification, add **Documentation:** with one or more links from [references/best-practices.md](references/best-practices.md). Use the sections that match the repository (TypeScript is common; add Vue, React, Angular, and/or Tailwind when those stacks apply). Do not link elsewhere unless the user asked or the topic is not covered in that file. Omit **Documentation** when the finding is clear from the diff alone.
+When a finding needs external justification, add **Documentation:** with one or more links. Prefer URLs from [references/best-practices.md](references/best-practices.md) that match the repository stack (TypeScript is common; add Vue, React, Angular, and/or Tailwind when those stacks apply). Link elsewhere when the user asked for another source or the topic is not covered in that file. Omit **Documentation** when the finding is clear from the diff alone.
 
 ## Comment format
 

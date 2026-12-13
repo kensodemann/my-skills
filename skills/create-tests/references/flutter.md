@@ -12,9 +12,11 @@ Harnesses, mocks, and fixtures are defined in the **current repository**. Follow
 
 ## Test file structure
 
-Spec files usually **nest** `group` blocks. Extend the existing hierarchy; do not assume every function gets its own root-level `group`.
+Match naming, nesting, and assertion style of neighboring tests in the same spec file. Neighboring tests win. Extend the existing hierarchy; do not assume every function gets its own `group`.
 
-Example for `calculator.dart` with `sum`, `difference`, `product`, `quotient`:
+When neighbors are flat, stay flat. Use one inner `group` per public function, or per single interactive widget, only when the file has no hierarchy to extend.
+
+Example for a new `calculator.dart` spec with `sum`, `difference`, `product`, `quotient`:
 
 ```dart
 group('Calculator', () {
@@ -31,11 +33,9 @@ testWidgets('shows the total', (tester) async {
 });
 ```
 
-- **Library / type** — Outer `group` names the library or type under test (for example `'Calculator'`).
-- **Function or unit** — One inner `group` per public function, or per **single interactive widget**. New tests for `product()` belong in `group('product', ...)`, still inside `group('Calculator', ...)`.
-- **Scenarios** — Deeper nested `group` blocks group related cases (for example `when logged in`, validation errors, happy path).
-
-The **logical scope** for new tests is the function or unit `group`, not necessarily the outermost block in the file. Match naming, nesting, and assertion style of neighboring tests in the same spec file.
+- **Library / type** — When nesting, the outer `group` names the library or type under test (for example `'Calculator'`).
+- **Function or unit** — When neighbors already nest by function, put new tests in that function's block (for example `group('product', ...)` inside `group('Calculator', ...)`).
+- **Scenarios** — Follow neighbor nesting for related cases (for example `when logged in`, validation errors, happy path).
 
 ## Run
 
