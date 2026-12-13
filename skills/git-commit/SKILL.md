@@ -11,7 +11,7 @@ description: >-
 
 # Git commit
 
-Commit the current changes, then push that commit. Do not update git config. Do not skip hooks (`--no-verify`). Do not amend unless the user explicitly asks. Do not force-push.
+Commit the current changes, then push that commit. Do not update git config. Do not skip hooks (`--no-verify`). Do not amend unless the user explicitly asks, including a commit a hook just rejected. Do not force-push.
 
 ## Gather
 
@@ -100,7 +100,7 @@ EOF
 )"
 ```
 
-If a hook rejects the commit, fix the failure and create a new commit. Do not amend that rejected commit. Do not push until a commit succeeds.
+If a hook rejects the commit, fix the failure and create a new commit. Do not amend that rejected commit unless the user explicitly asks to amend. Do not push until a commit succeeds.
 
 After a successful commit, push the current branch. If it has no upstream, use `git push -u origin HEAD`. Otherwise use `git push`. Do not force-push. If the push fails, report the error and leave the commit local.
 
