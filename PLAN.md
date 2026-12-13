@@ -28,7 +28,7 @@ Agents that follow one skill sometimes treat a second passage in that same skill
 | 4     | [STEP-004] | complete | `skills/plan-implementation/SKILL.md` |
 | 5     | [STEP-005] | complete | `skills/plan-implementation/SKILL.md` |
 | 6     | [STEP-006] | complete | `skills/review-pull-request/SKILL.md` |
-| 7     | [STEP-007] |        | `skills/review-pull-request/SKILL.md` |
+| 7     | [STEP-007] | complete | `skills/review-pull-request/SKILL.md` |
 | 8     | [STEP-008] |        | `skills/review-pull-request/SKILL.md`, then `skills/review-pull-request/references/best-practices.md` |
 | 9     | [STEP-009] |        | `skills/merge-pull-request/SKILL.md` |
 | 10    | [STEP-010] |        | `skills/merge-pull-request/SKILL.md` |
@@ -223,7 +223,7 @@ Rewrite the paragraph so only the sequence named in **Choice** remains. Keep the
 
 ## [STEP-007] Scope the git-commit handoff in review-pull-request
 
-**Status:**
+**Status:** complete
 
 **Choice:** A
 

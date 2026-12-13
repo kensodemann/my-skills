@@ -37,7 +37,7 @@ EOF
 )"
 ```
 
-Follow **git-commit** **Commit** for a rejected hook and the push. Keep this subject if a hook rejects the commit and a new commit is created. Because the review file is staged, the commit includes that file and leaves every other unstaged or untracked path out. Report the branch, the commit subject, and the push result.
+Do not apply the rest of **git-commit** **Commit** (its staging rules and sample message body). Use only its rejected-hook and push paragraphs: if a hook rejects the commit, fix the failure and create a new commit with this same subject; do not amend. Then push as those paragraphs describe. Because the review file is staged, the commit includes that file and leaves every other unstaged or untracked path out. Report the branch, the commit subject, and the push result.
 
 ## Report structure
 
