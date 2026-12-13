@@ -32,7 +32,7 @@ Agents that follow one skill sometimes treat a second passage in that same skill
 | 8     | [STEP-008] | complete | `skills/review-pull-request/SKILL.md`, then `skills/review-pull-request/references/best-practices.md` |
 | 9     | [STEP-009] | complete | `skills/merge-pull-request/SKILL.md` |
 | 10    | [STEP-010] | complete | `skills/merge-pull-request/SKILL.md` |
-| 11    | [STEP-011] |        | `skills/update-deps/SKILL.md` |
+| 11    | [STEP-011] | complete | `skills/update-deps/SKILL.md` |
 | 12    | [STEP-012] |        | `skills/create-tests/references/tdd-unit.md`, then `skills/create-tests/references/vitest.md`, then `skills/create-tests/references/flutter.md` |
 | 13    | [STEP-013] |        | `skills/implement-next-step/SKILL.md` |
 
@@ -334,7 +334,7 @@ Rewrite those two places so only the behavior named in **Choice** remains. Leave
 
 ## [STEP-011] Settle which version is classified
 
-**Status:**
+**Status:** complete
 
 **Choice:** B
 

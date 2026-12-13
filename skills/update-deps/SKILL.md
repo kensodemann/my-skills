@@ -16,7 +16,7 @@ Do not commit, push, or stage. Do not edit application source to make an upgrade
 
 ## Version policy
 
-Compare the **currently specified** version to the newest published version.
+Compare the version written in the manifest specifier (the number inside `^` or `~`, or an exact pin) to the newest published version. That specifier number is the classification base. Do not classify from the installed lockfile version.
 
 | Delta | Action |
 | ----- | ------ |
@@ -24,7 +24,7 @@ Compare the **currently specified** version to the newest published version.
 | Minor | Take it, and record new features in the report |
 | Major | Do not take it. Research breaking changes and record them in the report |
 
-- Only consider the same release channel. If the installed version is stable, the target is the latest **stable** version with the same major. Do not move onto a pre-release, `next`, or `beta` tag.
+- Only consider the same release channel. If the specifier's version is stable, the target is the latest **stable** version with the same major. Do not move onto a pre-release, `next`, or `beta` tag.
 - "Take it" means the installed version becomes that target, and the `package.json` range operator stays as it is (`^`, `~`, or an exact pin). `^1.2.3` → `^1.8.1` when `1.8.1` is the latest `1.x`. `~1.2.3` → `~1.8.1`. An exact pin stays exact.
 - A `peerDependencies` range that would move its major is a major upgrade. Do not take it.
 - Do not bump `engines`, `packageManager`, Node, or pnpm itself.
@@ -51,7 +51,7 @@ If install, build, test, or lint fails, stop. Change nothing. Do not write `upda
 
 Record, for every direct dependency, the package name, manifest path, original specifier, and installed version. Keep this record until the run is finished. Copy the lockfile and every manifest you might edit to a temp directory outside the repo, and delete that temp directory when the run is finished.
 
-List outdated packages with `pnpm outdated --format json` or `npm outdated --json`. Confirm the latest stable version with `npm view <pkg> version` (or `npm view <pkg> versions --json` when you need the set). Classify against the installed version, not against the minimum of the range. `wanted` is only the top of the current range; do not use it as the target when a newer same-major version exists.
+List outdated packages with `pnpm outdated --format json` or `npm outdated --json`. Confirm the latest stable version with `npm view <pkg> version` (or `npm view <pkg> versions --json` when you need the set). Classify against the version written in the specifier, not against the installed version. The installed version recorded above is the rollback target. `wanted` is only the top of the current range; do not use it as the target when a newer same-major version exists.
 
 ### 4. Apply patch and minor updates
 
