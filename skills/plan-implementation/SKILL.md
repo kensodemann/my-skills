@@ -70,7 +70,7 @@ If the branch matches none of those, ask whether this branch is the correct feat
 - The size of the chunks for the task is determined by a logical breakdown of the bug or task
 - The chunk should be large enough to be a meaningful and self-contained change, but small enough for a human to quickly review, both within the PLAN.md and in the code
 - The chunks will be labeled as [STEP-###]
-- The working flow after the plan is generated is that a user will ask for a step to be implemented. After the step is implemented (AI), the human will review the change, potentially request changes or make the changes themselves, and eventually commit the change
+- The working flow after the plan is generated is that a user will ask for a step to be implemented. After the step is implemented and committed (AI), the human will review the change, potentially request changes or make the changes themselves, and decide when to commit any follow-up work (which may take several prompts)
 - As such, each step must pass the repository's commit gate (lint, test, and build when present) without warning or error at the end of the step
 - Do not generate any steps that do not make modifications (that is, no step that simply runs the regression tests, as that is done as part of the completion criteria of every step)
 - The human will ask for steps to be marked complete as they are implemented, so the "Status" in the step table is important
